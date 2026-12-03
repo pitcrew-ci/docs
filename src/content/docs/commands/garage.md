@@ -14,7 +14,7 @@ pit garage list
 pit garage preset NAME [--version V] [--format docker-args|compose|env]
 ```
 
-Formats: `docker-args`, `compose` (a `services:` fragment) and `env`.
+Formats: `docker-args`, `compose` (a `services:` fragment) and `env`. The default format is `docker-args`.
 
 :::caution
 For CI only. Never use these settings in production. Every preset carries this note.
@@ -26,7 +26,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 - Args: `-c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1`
 - Env: `POSTGRES_INITDB_ARGS=--no-sync`
-- tmpfs: `/var/lib/postgresql/data`
+- tmpfs: `/var/lib/postgresql/data`. The tmpfs is on the host, not in a service container.
 - Run `ANALYZE` after seeding when autovacuum is off.
 - PostgreSQL 18: template cloning with `file_copy_method=clone` on XFS.
 
@@ -58,7 +58,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 ## Reported speedups
 
-Third-party research reports that data store settings like these make disk-bound database test suites 6x to 59x faster. PitCrew did not measure this. These numbers are not PitCrew results.
+Third-party case studies, collected in our research notes, report that data store settings like these make disk-bound database test suites 6x to 59x faster. We have no public link for these case studies yet. PitCrew did not measure this. These numbers are not PitCrew results.
 
 ## Later, not in v0.1
 

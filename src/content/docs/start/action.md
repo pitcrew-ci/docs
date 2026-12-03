@@ -11,7 +11,7 @@ The action is `pitcrew-ci/action`. Use it as `uses: pitcrew-ci/action@v1`.
 
 It is a JavaScript action (node24) with a `post:` step. The post step writes the job summary. The action downloads the `pit` binary for a pinned version. It checks the SHA-256 sum, caches the file and puts `pit` on `PATH`. It uses no Docker image.
 
-With no inputs, the action only installs `pit`. v0.1 is tested on Linux first. The install also runs on macOS and Windows runners, but host tuning is for Linux only.
+With no inputs, the action only installs `pit`. Linux is the supported platform in v0.1. The install also runs on macOS and Windows runners. macOS and Windows are not tested yet. Host tuning is for Linux only.
 
 ## Inputs
 
@@ -48,7 +48,7 @@ steps:
   - uses: pitcrew-ci/action@v1
 ```
 
-Pull requests, with a tmpfs folder for PostgreSQL data:
+Pull requests, with a tmpfs folder for PostgreSQL data. The tmpfs is on the runner host, not in a service container:
 
 ```yaml
 steps:
@@ -56,7 +56,7 @@ steps:
     with:
       undercut: fast
       tmpfs: |
-        /var/lib/postgresql:2g
+        /var/lib/postgresql/data:2g
 ```
 
 With telemetry and the results file:
@@ -87,6 +87,8 @@ steps:
     with:
       undercut: fast
   # ... your build and test steps ...
+  # pit summary converts the sync records to metrics. pit export only reads the results file.
+  - run: pit summary
   - run: pit export --endpoint
     env:
       OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTLP_ENDPOINT }}

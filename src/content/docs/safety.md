@@ -30,7 +30,7 @@ Kernel-level controls catch all binaries. Examples are tmpfs, OverlayFS `volatil
 
 ## Data
 
-`pit` never records secrets, host names or user names. It adds only these environment values:
+`pit` takes probe values through the probe redaction. It adds only these environment values:
 
 - `GITHUB_REPOSITORY`, `GITHUB_RUN_ID`, `GITHUB_RUN_ATTEMPT`
 - `GITHUB_JOB`, `GITHUB_WORKFLOW`, `GITHUB_SHA`

@@ -11,7 +11,9 @@ v0.1, not released yet. The release files do not exist yet.
 pit telemetry [--disk-test] [--net] [--budget N]
 ```
 
-Defaults: no disk test, no network test, budget 120 seconds.
+- `--disk-test`: run the disk test of the probe. It is off by default.
+- `--net`: run the network test of the probe. It is off by default.
+- `--budget N`: the time limit of the probe in seconds. The default is 120.
 
 ## What it does
 

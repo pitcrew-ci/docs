@@ -24,11 +24,14 @@ With no data, `pit summary` prints `No PitCrew results.`
 
 ## pit export
 
+Run `pit summary` first to include the sync metrics. `pit export` only reads the results file. `pit summary` converts the records once, so a later `pit summary` is safe.
+
 ```
 pit export --format json|otlp-json [--out FILE]
 pit export --endpoint [URL] [--protocol http/protobuf|http/json]
 ```
 
+- `--format json` writes a simple JSON summary: the resource attributes, the log records and the metric points. `--format otlp-json` writes the OTLP JSON.
 - `--format` writes a file. Without `--out`, it writes to stdout.
 - `--endpoint` posts each batch to an OTLP endpoint. Without a URL, `pit` reads it from the environment.
 
