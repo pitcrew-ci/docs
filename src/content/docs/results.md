@@ -40,11 +40,28 @@ Own attributes start with `pitcrew.`.
 | `pitcrew.nosync.kind` | `fsync`, `fdatasync`, `sync`, `syncfs`, `msync`, `sync_file_range`, `open_sync` |
 | `pitcrew.probe.schema` | text |
 | `pitcrew.doctor.check` | text |
+| `pitcrew.sectors.step` | text |
+| `pitcrew.sectors.phase` | text |
+| `pitcrew.sectors.exit_code` | integer |
+| `pitcrew.sectors.sample_count` | integer |
+| `pitcrew.sectors.sample_interval` | number, seconds |
+| `pitcrew.sectors.cpu.mode` | `user`, `system`, `iowait`, `idle`, `steal` |
+| `pitcrew.sectors.resource` | `cpu`, `memory`, `io` |
+| `pitcrew.sectors.psi.kind` | `some`, `full` |
+| `pitcrew.sectors.disk.direction` | `read`, `write` |
 
 Metrics:
 
 - `pitcrew.nosync.calls`, unit `{call}`
 - `pitcrew.nosync.duration`, unit `s`
+- `pitcrew.sectors.cpu.time`, `pitcrew.sectors.psi.stall_time`, `pitcrew.sectors.disk.busy_time`, unit `s`
+- `pitcrew.sectors.disk.io`, unit `By`
+- `pitcrew.sectors.memory.available`, `.dirty` and `.writeback`, unit `By` (gauges)
+
+Spans (scope `pit.sectors`):
+
+- One step span for each `pit sectors` run. It has no parent. Its name is the step name. Its kind is INTERNAL. Its status is ERROR when the exit code is not 0.
+- One child span for each phase. Its name is the phase name.
 
 Events:
 
