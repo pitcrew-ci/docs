@@ -3,10 +3,6 @@ title: Results
 description: The results file, the OTLP format and the environment variables.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 ## Results folder
 
 `pit` picks the first value that is set:

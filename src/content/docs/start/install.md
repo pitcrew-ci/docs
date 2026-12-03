@@ -3,10 +3,6 @@ title: Install
 description: How to install the pit CLI.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 `pit` is one static binary.
 
 ## Release archives

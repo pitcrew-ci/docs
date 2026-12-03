@@ -3,10 +3,6 @@ title: GitHub Action
 description: Use pitcrew-ci/action in a workflow.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 The action is `pitcrew-ci/action`. Use it as `uses: pitcrew-ci/action@v0`.
 
 It is a JavaScript action (node24) with a `post:` step. The post step writes the job summary. The action downloads the `pit` binary for a pinned version. It checks the SHA-256 sum, caches the file and puts `pit` on `PATH`. It uses no Docker image.

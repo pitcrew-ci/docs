@@ -4,7 +4,7 @@ description: The pitcrew.* attributes, metrics and events.
 ---
 
 :::note
-v0.1, not released yet. This page is generated from the `pit` repo (`docs/attributes.md`). Do not edit it by hand. Run `scripts/sync-attributes.sh PIT_REPO`.
+This page is generated from the `pit` repo (`docs/attributes.md`). Do not edit it by hand. Run `scripts/sync-attributes.sh PIT_REPO`.
 :::
 
 

@@ -3,10 +3,6 @@ title: pit telemetry
 description: Read facts about the runner and check them.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 ```
 pit telemetry [--disk-test] [--net] [--budget N] [--strict]
 ```

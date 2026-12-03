@@ -3,10 +3,6 @@ title: Safety
 description: Rules for safe use of PitCrew.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 PitCrew trades durability for speed on a CI runner. Read these rules first.
 
 ## Profiles

@@ -3,10 +3,6 @@ title: pit summary and export
 description: Show and send the results.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 ## pit summary
 
 `pit summary` first converts the nosync records in `<results>/nosync` to metrics. It does this once. It removes the converted `.rec` files.

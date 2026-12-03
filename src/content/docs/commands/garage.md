@@ -3,10 +3,6 @@ title: pit garage
 description: CI-safe settings for data stores.
 ---
 
-:::note
-v0.1, not released yet. The release files do not exist yet.
-:::
-
 `pit garage` gives CI-safe settings for data stores.
 
 ```
