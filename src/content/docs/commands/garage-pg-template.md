@@ -79,7 +79,31 @@ What the numbers show:
 
 - `--count N` makes `<template>_1` to `<template>_N` (1 to 256). Use it for worker pools (`JEST_WORKER_ID`, `TEST_ENV_NUMBER`, `PYTEST_XDIST_WORKER`).
 - `--key TEXT` makes a stable name from the text, for example a test file path.
-- `pit garage pg-template helper jest|pytest|go` prints a file that makes a clone for each test file, sets `DATABASE_URL` for the file, and drops the clone at the end. The helper sends the SQL itself. The helper for Jest needs the `pg` package and ESM. The helper for pytest needs `psycopg` 3. The helper for Go needs `pgx`.
+- `pit garage pg-template helper jest|pytest|go` prints a file for a test framework. The helper sends the SQL itself, so no `pit` process starts for each test. Each helper checks `PIT_PG_TEMPLATE`, marks its clones with `pit-clone:<template>`, and refuses to drop a database that has no such marker. The admin URL stays in `PIT_PG_ADMIN_URL`.
+
+## What each helper guarantees
+
+| Helper | Clone for | `DATABASE_URL` is set | Needs |
+| --- | --- | --- | --- |
+| `jest` | each test file | at the top level of the setup file, before the test file loads | `pg`, Jest in ESM mode, `setupFilesAfterEnv` |
+| `pytest` | each pytest process (each xdist worker), not each file | in `pytest_configure`, before collection | `psycopg` 3, the `conftest.py` of the rootdir |
+| `go` | each test package | in `TestMain`, after the package variables are initialized | `pgx` |
+
+Limits that you must know:
+
+- The Jest clone is made in `beforeAll`. At import time `DATABASE_URL` already names the clone, but the clone does not exist yet. Do not connect at import time.
+- The pytest clone is shared by all tests of one process. Tests must clean their own data. The name has the process id, so two pytest runs on one server do not collide.
+- In Go, a package variable that reads `DATABASE_URL` gets the admin URL, because `TestMain` runs after the initialization of package variables. Read `DATABASE_URL` when the test connects.
+- If a test process is killed, its clone stays. `pit garage pg-template drop` removes it.
+- The helpers were run against a real server only for Go. The Jest and pytest helpers have a syntax check only.
+
+## Parallel jobs
+
+`create`, `clone` and `drop` take a session advisory lock for each template name in the maintenance database. Two jobs on one server wait for each other. A `clone` waits until a running `create` ends. Clones of one template run one after the other. The lock is per database: use the same `--maintenance-db` in all jobs.
+
+## A failed create
+
+A template has the comment `pit-building:` until the migration ends. When a job is killed, the next `create` drops the half-made template and makes it again. When the migration fails, `create` drops the template and prints the error of the cleanup too, if the cleanup fails.
 
 ## Fingerprint
 
@@ -97,4 +121,4 @@ Each operation writes one span, named `pit garage pg-template create`, `clone` o
 
 - No session can be connected to the template during a clone. The template has `ALLOW_CONNECTIONS false`. With `--source`, use `--force` to end the sessions of the source.
 - A database name has 1 to 63 characters from `a-z`, `0-9` and `_`, and does not start with a digit.
-- `create` stops with an error when a database with the name of the template exists and has no `pit-template` comment.
+- When `create` replaces a template, it drops the clones of the old template. `--if-exists reuse` keeps a database only when it is a clone of this template. A usage error that depends on the server version (for example `--strategy clone` on PostgreSQL 17) comes after the connection, and `pit` writes no span for it. `create` stops with an error when a database with the name of the template exists and has no `pit-template` comment.
