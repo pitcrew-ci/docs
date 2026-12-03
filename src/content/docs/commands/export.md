@@ -14,6 +14,7 @@ The markdown has these sections. An empty section is left out.
 - Undercut: a table of action, result and reason.
 - Sync calls: the top 25 programs by duration.
 - Doctor: the findings.
+- Stewards: the findings of `pit stewards lint`, errors first. The table has 50 rows at most.
 - Runner: CPU, memory and OS.
 
 With no data, `pit summary` prints `No PitCrew results.`

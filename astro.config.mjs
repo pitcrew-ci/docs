@@ -26,6 +26,7 @@ export default defineConfig({
             { label: "pit telemetry", slug: "commands/telemetry" },
             { label: "pit garage", slug: "commands/garage" },
             { label: "pit summary and export", slug: "commands/export" },
+            { label: "pit stewards", slug: "commands/stewards" },
           ],
         },
         { label: "Safety", slug: "safety" },
