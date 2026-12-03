@@ -26,7 +26,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 - Env: `POSTGRES_INITDB_ARGS=--no-sync`
 - tmpfs: `/var/lib/postgresql/data` for PostgreSQL 17 and earlier. `/var/lib/postgresql` for 18 and later, and for no version or `latest`. Every format uses this rule. The `docker-args` output uses `--tmpfs`, which is a tmpfs in the container.
 - Run `ANALYZE` after seeding when autovacuum is off.
-- PostgreSQL 18: template cloning with `file_copy_method=clone` on XFS.
+- Template databases for tests: see [pit garage pg-template](/commands/garage-pg-template/).
 
 ### mysql and mariadb
 
