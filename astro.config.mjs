@@ -30,6 +30,7 @@ export default defineConfig({
         },
         { label: "Safety", slug: "safety" },
         { label: "Results", slug: "results" },
+        { label: "Attribute reference", slug: "reference/attributes" },
         { label: "Credits", slug: "credits" },
       ],
     }),

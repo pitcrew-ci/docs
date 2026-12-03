@@ -52,7 +52,7 @@ Events:
 - `pitcrew.telemetry.snapshot`
 - `pitcrew.doctor.finding`
 
-A full attribute reference comes later.
+See the [attribute reference](/reference/attributes/).
 
 ## Nosync record format
 
