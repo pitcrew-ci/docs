@@ -155,7 +155,7 @@ A workflow with the trigger `pull_request_target`, `workflow_run` or `issue_comm
 
 - A step `uses: actions/checkout@...` whose `with.ref` has `github.event.pull_request.head`, `github.event.pull_request.merge_commit_sha`, `github.head_ref`, `github.event.workflow_run.head` or `refs/pull/`. The rule ignores case, spaces, quotes and brackets (`github['event']['pull_request']`).
 - A `with.ref` that names `env.X`, when `X` holds one of these patterns in the `env` of the step, the job or the workflow.
-- A `run:` line with `git` or `gh` that has `gh pr checkout`, `pull/<number>/head`, `pull/<number>/merge`, or one of the patterns. A script line that starts with `#` is skipped.
+- A `run:` line that starts `gh pr checkout`, or starts a git command that gets code (`fetch`, `pull`, `checkout`, `switch`, `clone`, `worktree add`, `reset`, `merge`, `cherry-pick`) and has `pull/<number>/head`, `pull/<number>/merge` or one of the patterns. A command start is the line start, or the place after `&&`, `||`, `;`, `|`, `sudo` or an environment assignment. A line that only names the head SHA (a status, a comment, `git log`) is not a finding. A script line that starts with `#` is skipped.
 
 These triggers run with secrets and a write token. The trigger `issue_comment` runs on the default branch, so `refs/pull/...` there is code from a pull request. Code from the pull request can then steal them. Check out the base branch, or run the code in a workflow without secrets.
 
@@ -291,6 +291,7 @@ The command finds the comments with a text scan of the file. A shell comment in 
 - `PIT003` reads `restore-keys` and `docker build --cache-to` (without `buildx`) not at all. It uses a simple model of zones. A release that runs from a push to `main` is not in the release zone.
 - `PIT001` finds `run:` lines only in the forms `docker run` and `docker create`. `PIT002` finds the socket in `run:` lines only in the form `docker run`. Docker Compose files are not read.
 - `PIT004` does not follow a pull request ref that comes from a step output, a matrix value, a composite action or a reusable workflow in another repository. It reads text, not values.
+- `PIT001` and `PIT002` treat a runner label such as `ubuntu-22.04-custom` as GitHub-hosted, because it has the form of a hosted label.
 - `PIT005` trusts an owner by name. An owner can still move a tag.
 - The loader does not follow YAML merge keys (`<<`). A double key is not reported.
 - `--public auto` knows the visibility only in GitHub Actions.
