@@ -69,6 +69,7 @@ With `--recent 1`, one slow run gives a regression. On shared runners this can b
 | `--from PATH` | none | Results file or folder. You can repeat it. |
 | `--github` | off | Read the artifacts of earlier runs from GitHub. |
 | `--repo OWNER/NAME` | `GITHUB_REPOSITORY` | The repository. |
+| `--event NAME` | push | Trigger event of the runs: `push`, `schedule`, `workflow_dispatch`, `pull_request` or `any`. The default stops a fork pull request with the branch name `main` from entering the baseline. |
 | `--workflow FILE` | all workflows | Workflow file name, for example `ci.yml`. |
 | `--branch NAME` | all branches; the default branch with `--fail-on-regression` | Branch of the runs. |
 | `--artifact-prefix` | `pitcrew-results-` | Name prefix of the results artifacts. |
@@ -123,4 +124,5 @@ Baseline: 10 runs. Recent: 1 runs. Threshold: 20% on p50.
 - One request lists the runs. One more request lists the artifacts of each run. One more request downloads each artifact. The downloads are cached in the cache folder of `pit`. In CI the cache is empty for each job, unless you cache the folder.
 - GitHub limits the API calls. At the rate limit, `pit laps` stops and uses the results it has.
 - At most 100 runs. An artifact larger than 100 MiB is skipped. An artifact with more than 32 MiB of unpacked results or more than 1000 zip entries is skipped. A results file with a line longer than 1 MiB is skipped with a warning.
-- Step names come from the results. In the table, `pit laps` escapes Markdown and HTML characters and cuts each cell to 120 characters.
+- An artifact with more than 1000 zip entries is refused before the entries are read.
+- Step names come from the results. In the table, `pit laps` escapes Markdown and HTML characters, breaks bare URLs so that they are not links, and cuts each cell to 120 characters.
