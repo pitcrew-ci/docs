@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: Apache-2.0
+import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
+import starlightLinksValidator from "starlight-links-validator";
+
+export default defineConfig({
+  site: "https://pitcrew-ci.dev",
+  integrations: [
+    starlight({
+      title: "PitCrew",
+      description: "PitCrew is a CI speed toolkit. v0.1, not released yet.",
+      favicon: "/favicon.svg",
+      plugins: [starlightLinksValidator()],
+      sidebar: [
+        {
+          label: "Start",
+          items: [
+            { label: "Install", slug: "start/install" },
+            { label: "GitHub Action", slug: "start/action" },
+          ],
+        },
+        {
+          label: "Commands",
+          items: [
+            { label: "pit undercut", slug: "commands/undercut" },
+            { label: "pit telemetry", slug: "commands/telemetry" },
+            { label: "pit garage", slug: "commands/garage" },
+            { label: "pit summary and export", slug: "commands/export" },
+          ],
+        },
+        { label: "Safety", slug: "safety" },
+        { label: "Results", slug: "results" },
+        { label: "Credits", slug: "credits" },
+      ],
+    }),
+  ],
+});

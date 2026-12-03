@@ -1,0 +1,41 @@
+---
+title: PitCrew
+description: PitCrew is a CI speed toolkit.
+template: splash
+hero:
+  tagline: A CI speed toolkit. v0.1, not released yet.
+  actions:
+    - text: Install
+      link: /start/install/
+      icon: right-arrow
+    - text: GitHub Action
+      link: /start/action/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+:::note
+v0.1, not released yet. The release files do not exist yet.
+:::
+
+PitCrew is a CI speed toolkit. It finds slow disk waits on CI runners. It removes the safe ones.
+
+PitCrew has three parts.
+
+<CardGrid>
+  <Card title="Tools" icon="setting">
+    `libnosync` skips fsync calls. `runner-probe` reads facts about the runner.
+    See [pit undercut](/commands/undercut/) and [pit telemetry](/commands/telemetry/).
+  </Card>
+  <Card title="The pit CLI" icon="terminal">
+    `pit` installs and runs the tools. It writes all results as OTLP.
+    See [Install](/start/install/) and [Results](/results/).
+  </Card>
+  <Card title="The GitHub Action" icon="rocket">
+    `pitcrew-ci/action` installs `pit` and runs it in a workflow.
+    See [GitHub Action](/start/action/).
+  </Card>
+</CardGrid>
+
+Read [Safety](/safety/) before you use PitCrew. See [pit garage](/commands/garage/) for data store presets. See [Credits](/credits/) for the work that PitCrew builds on.
