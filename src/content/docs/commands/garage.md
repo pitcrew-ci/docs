@@ -23,7 +23,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 - Args: `-c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1`
 - Env: `POSTGRES_INITDB_ARGS=--no-sync`
-- tmpfs: `/var/lib/postgresql/data`. The `docker-args` output uses `--tmpfs`, which is a tmpfs in the container.
+- tmpfs: `/var/lib/postgresql/data` for PostgreSQL 17 and earlier. `/var/lib/postgresql` for 18 and later, and for no version or `latest`. Every format uses this rule. The `docker-args` output uses `--tmpfs`, which is a tmpfs in the container.
 - Run `ANALYZE` after seeding when autovacuum is off.
 - PostgreSQL 18: template cloning with `file_copy_method=clone` on XFS.
 
@@ -82,7 +82,7 @@ services:
 
 The command prints the comment lines before the `services:` line. They are not shown here.
 
-The tmpfs size is a flag: `--tmpfs-size` takes a number with `k`, `m` or `g`. The default is `1g`. The tmpfs uses RAM, so keep it smaller than the free memory of the runner. Use `--no-tmpfs` to leave it out. For PostgreSQL 18 and later (and for no `--version`), the tmpfs folder is `/var/lib/postgresql`, because these images keep the data in a versioned folder below it.
+The tmpfs size is a flag: `--tmpfs-size` takes a number with `k`, `m` or `g`. The default is `1g`. The tmpfs uses RAM, so keep it smaller than the free memory of the runner. Use `--no-tmpfs` to leave it out. The tmpfs folder depends on the version. The PostgreSQL images declare a volume at the data path. For 17 and earlier it is `/var/lib/postgresql/data`. For 18 and later, and for no `--version` or `latest`, it is `/var/lib/postgresql`, because these images keep the data in a versioned folder below it. A tmpfs on the parent folder of a 17 image would be hidden by the volume.
 
 ### Example workflow
 
