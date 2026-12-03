@@ -34,5 +34,6 @@ v0.1, not released yet. This page is generated from the `pit` repo (`docs/attrib
 | Name | Stability | Description |
 | --- | --- | --- |
 | `pitcrew.doctor.finding` | development | Records a finding from a garage doctor check. |
+| `pitcrew.telemetry.error` | development | Records that the telemetry command failed. The body holds a short reason. |
 | `pitcrew.telemetry.snapshot` | development | Records a runner telemetry snapshot from the probe. |
 | `pitcrew.undercut.action` | development | Records the outcome of a single undercut action. |

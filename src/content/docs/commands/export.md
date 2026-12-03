@@ -32,8 +32,9 @@ pit export --endpoint [URL] [--protocol http/protobuf|http/json]
 ```
 
 - `--format json` writes a simple JSON summary: the resource attributes, the log records and the metric points. `--format otlp-json` writes the OTLP JSON.
+- The default `--format` is `json`.
 - `--format` writes a file. Without `--out`, it writes to stdout.
-- `--endpoint` posts each batch to an OTLP endpoint. Without a URL, `pit` reads it from the environment.
+- `--endpoint URL` posts each batch to an OTLP endpoint. `--endpoint` with no URL reads `OTEL_EXPORTER_OTLP_ENDPOINT` from the environment. If no endpoint is set, `pit` exits with 1.
 
 `pit` posts to `<URL>/v1/logs`, `<URL>/v1/metrics` and `<URL>/v1/traces`. gRPC is not in v0.1. An export error exits with 1.
 

@@ -15,7 +15,7 @@ pit undercut [--profile fast|durable] [--nosync skip|count|off] \
   [--allow-fork] [--strict]
 ```
 
-Defaults: profile `fast`, nosync `skip`, no tmpfs, hygiene off, `--check-bin go,docker`.
+Defaults: profile `fast`, nosync `skip`, no tmpfs, hygiene off, `--check-bin` is `go` and `docker`. Repeat `--check-bin NAME` for more names.
 
 `pit undercut` never asks a question. All root actions use `sudo -n`.
 
@@ -28,7 +28,7 @@ One workflow file can serve both tiers.
 
 ## nosync
 
-`pit` downloads `libnosync-<libc>-<x86_64|aarch64>.so` from the libnosync release. The libc is `musl` when `/lib/ld-musl-*.so.1` exists. Else it is `glibc`.
+`pit` downloads `libnosync-<libc>-<x86_64|aarch64>.so` from the libnosync release. `pit` reads the program interpreter (`PT_INTERP`) of `/bin/sh` to choose the libc. If `/bin/sh` has no interpreter, `pit` uses `musl` when a musl loader file exists. Else it uses `glibc`.
 
 - In GitHub Actions, `pit` appends `LD_PRELOAD`, `NOSYNC_MODE` and `NOSYNC_DIR=<results>/nosync` to the `GITHUB_ENV` file.
 - Outside Actions, `pit` prints `export NAME=VALUE` lines for the shell. It changes no file outside the results folder.
@@ -63,11 +63,11 @@ The skip has these blind spots:
 - Static binaries (Go with `CGO_ENABLED=0`, static musl Rust).
 - Setuid programs. The loader ignores `LD_PRELOAD`. `sudo` removes it.
 - io_uring.
-- A glibc and musl mismatch. The loader refuses the library and the program runs without it.
+- A glibc and musl mismatch. A musl library in a glibc process: the loader ignores it, prints one line on stderr, and the program runs. A glibc library in a musl process: the process stops with exit code 127. `pit` detects the libc first to avoid this. A later step can start a dynamic musl program on a glibc runner. That program gets the glibc library from `GITHUB_ENV`. For such jobs, set `nosync: off`.
 
 ## Without root
 
-If `sudo -n` fails, `pit` skips tmpfs and hygiene and gives a reason. The exit code is 0. With `--strict`, a skipped action is a failure.
+If `sudo -n` fails, `pit` skips tmpfs and hygiene and gives a reason. The exit code is 0. With `--strict`, a skipped action is a failure. The static check and the fork guard never fail a strict run.
 
 ## Fork guard
 

@@ -20,11 +20,15 @@ The results file is `<results folder>/results.otlp.jsonl`. It has file mode 0600
 
 The results folder has two subfolders: `nosync` for records and `probe` for probe output.
 
+:::caution
+Do not upload the results folder. The `probe` folder holds the raw probe output, which `pit` does not filter. Its file name can hold the host name. Upload only `results.otlp.jsonl`. The action does only this.
+:::
+
 ## Format
 
 The format is OTLP. The semantic conventions version is pinned to 1.45.0. The schema URL is `https://opentelemetry.io/schemas/1.45.0`. The CI/CD conventions have the status "development".
 
-Every resource has these attributes: `service.name=pit`, `service.version`, `cicd.pipeline.name`, `cicd.pipeline.run.id`, `cicd.pipeline.task.name`, `vcs.repository.url.full`, `vcs.ref.head.revision`, `host.arch` and `os.type`.
+Every resource has `service.name=pit` and `service.version`. It has these attributes when the value is set: `cicd.pipeline.name`, `cicd.pipeline.run.id`, `cicd.pipeline.task.name`, `vcs.repository.url.full`, `vcs.ref.head.revision`, `host.arch` and `os.type`.
 
 ## PitCrew attributes
 
@@ -50,6 +54,7 @@ Events:
 
 - `pitcrew.undercut.action`
 - `pitcrew.telemetry.snapshot`
+- `pitcrew.telemetry.error`
 - `pitcrew.doctor.finding`
 
 See the [attribute reference](/reference/attributes/).

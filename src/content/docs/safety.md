@@ -24,7 +24,7 @@ Do not use aggressive tuning on untrusted fork pull requests. `pit undercut` cha
 
 The skip can lose data after a crash or a power cut. Use it only on throwaway CI runners. Never use it on a production host.
 
-The skip does not catch static binaries, setuid programs, io_uring, or a glibc and musl mismatch. See [pit undercut](/commands/undercut/).
+The skip does not catch static binaries, setuid programs, io_uring, or a glibc and musl mismatch. A glibc library in a musl process stops that process with exit code 127. For jobs that run dynamic musl programs on a glibc runner, set `nosync: off`. See [pit undercut](/commands/undercut/).
 
 Kernel-level controls catch all binaries. Examples are tmpfs, OverlayFS `volatile`, ext4 without a journal and `vm.dirty_*` tuning. They need root. Only tmpfs is in v0.1.
 

@@ -8,12 +8,13 @@ v0.1, not released yet. The release files do not exist yet.
 :::
 
 ```
-pit telemetry [--disk-test] [--net] [--budget N]
+pit telemetry [--disk-test] [--net] [--budget N] [--strict]
 ```
 
 - `--disk-test`: run the disk test of the probe. It is off by default.
 - `--net`: run the network test of the probe. It is off by default.
 - `--budget N`: the time limit of the probe in seconds. The default is 120.
+- `--strict`: exit 1 when the probe or the download fails.
 
 ## What it does
 
@@ -23,11 +24,17 @@ pit telemetry [--disk-test] [--net] [--budget N]
 
 The probe always exits 0 and always writes valid JSON. The schema is `pitcrew.runner-probe/v1`. Secrets in the environment never reach the output.
 
+`pit` keeps only hardware and configuration facts. It drops host names, user names, paths and addresses.
+
 The OTLP result has these parts:
 
 - Resource attributes: `host.cpu.model.name`, `host.cpu.vendor.id`, `os.description`, `pitcrew.probe.schema`.
 - One log record named `pitcrew.telemetry.snapshot`.
 - One span named `pit telemetry`.
+
+## Failure rule
+
+If the download or the probe fails, `pit` writes an ERROR log record named `pitcrew.telemetry.error`. It exits with 0. With `--strict` it exits with 1.
 
 ## Doctor checks
 
@@ -43,6 +50,6 @@ Each finding is a log record named `pitcrew.doctor.finding`.
 
 ## The probe alone
 
-You can use the probe without `pit`. The repo is `runner-probe`. The release files are `probe.sh`, `compare.py` and `SHA256SUMS`. The action is `pitcrew-ci/runner-probe@v1`. bash 3.2 (macOS) is not tested.
+You can use the probe without `pit`. The repo is `runner-probe`. The release files are `probe.sh`, `compare.py` and `SHA256SUMS`. The action is `pitcrew-ci/runner-probe@v0`. bash 3.2 (macOS) is not tested.
 
 See [Results](/results/) for the file format.

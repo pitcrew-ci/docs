@@ -26,7 +26,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 - Args: `-c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1`
 - Env: `POSTGRES_INITDB_ARGS=--no-sync`
-- tmpfs: `/var/lib/postgresql/data`. The tmpfs is on the host, not in a service container.
+- tmpfs: `/var/lib/postgresql/data`. The `docker-args` output uses `--tmpfs`, which is a tmpfs in the container.
 - Run `ANALYZE` after seeding when autovacuum is off.
 - PostgreSQL 18: template cloning with `file_copy_method=clone` on XFS.
 

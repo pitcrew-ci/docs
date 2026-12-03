@@ -20,24 +20,26 @@ With no inputs, the action only installs `pit`. Linux is the supported platform 
 | `version` | the `pit` version pinned in the action | The `pit` version to install. |
 | `undercut` | empty | Empty means do not run. Else a profile: `fast` or `durable`. |
 | `nosync` | `skip` | The nosync mode: `skip`, `count` or `off`. |
-| `tmpfs` | none | Lines of `DIR:SIZE`, one for each folder. |
-| `hygiene` | `false` | Stop and mask background timers. |
-| `telemetry` | `false` | Run `pit telemetry`. |
-| `summary` | `true` | Write the job summary in the post step. |
-| `upload-results` | `false` | Upload the results file as an artifact. |
-| `allow-fork` | `false` | Allow `fast` on fork pull requests. |
-| `strict` | `false` | Fail the job when a step fails. |
+| `tmpfs` | none | Lines of `DIR:SIZE`, one for each folder. The action passes each line as `--tmpfs`. |
+| `hygiene` | `false` | Pass `--hygiene` to `pit undercut`. |
+| `telemetry` | `false` | Run `pit telemetry` after `pit undercut`. |
+| `summary` | `true` | Run `pit summary` in the post step. It writes the job summary. |
+| `upload-results` | `false` | Upload the results file as an artifact. The default name is `pitcrew-results-<job>-<attempt>-<6 random hex>`. |
+| `allow-fork` | `false` | Pass `--allow-fork` to `pit undercut`. |
+| `results-name` | empty | The name of the results artifact. It replaces the default name. Use a unique name when the action runs twice in one run. |
+| `strict` | `false` | Fail the job when install, a command, the summary or the upload fails. |
 
 ## Outputs
 
-- `pit-path`: the folder that holds `pit`.
-- `results-file`: the path of the results file.
+- `pit-path`: the full path of the installed `pit` binary.
+- `results-file`: the path of the `results.otlp.jsonl` file.
+- `results-artifact`: the name of the uploaded results artifact. The post step sets it. Later steps of the same job cannot read it. The post step writes the name to the job log. Set `results-name` when you need a stable name.
 
 ## Failure rules
 
-The action never fails the job unless `strict` is `true`. A failed download with `strict: false` gives a warning annotation. A runner with no archive (for example 32-bit arm Linux) gives a warning. The job continues.
+The action validates the inputs before any download. It checks the SHA-256 sum of each archive. On a mismatch it extracts nothing. The action never fails the job unless `strict` is `true`. A failed download with `strict: false` gives a warning annotation. A runner with no archive (for example 32-bit arm Linux) gives a warning. The job continues.
 
-`upload-results: true` uploads the results file as the artifact `pitcrew-results-<job>-<attempt>`.
+`upload-results: true` uploads the results file as an artifact. The default name is `pitcrew-results-<job>-<attempt>-<6 random hex>`. The artifact holds only `results.otlp.jsonl`.
 
 ## Examples
 
@@ -88,7 +90,9 @@ steps:
       undercut: fast
   # ... your build and test steps ...
   # pit summary converts the sync records to metrics. pit export only reads the results file.
-  - run: pit summary
+  # The empty GITHUB_STEP_SUMMARY keeps this call out of the job summary.
+  # The post step of the action writes the job summary.
+  - run: GITHUB_STEP_SUMMARY= pit summary > /dev/null
   - run: pit export --endpoint
     env:
       OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.OTLP_ENDPOINT }}
