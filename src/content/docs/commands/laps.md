@@ -26,7 +26,9 @@ steps:
       GITHUB_TOKEN: ${{ github.token }}
 ```
 
-`--github` reads the artifacts whose name starts with `pitcrew-results-` from the last completed runs. `--current` adds the results file of this job as the newest run. A fork has a read-only token. This token is sufficient.
+`--github` reads the artifacts whose name starts with `pitcrew-results-` from the last completed runs. This is the default name of the action. If you set `results-name` in the action, set `--artifact-prefix` to the same prefix. When no artifact matches, `pit laps` prints a line that names the prefix.
+
+Always set `--branch`. Without it, the runs of all branches and of pull requests are in the baseline, and a pull request can change the baseline. With `--fail-on-regression` and no `--branch`, `pit laps` uses the default branch of the repository and says so on stderr. Without `--fail-on-regression`, it prints a warning. `--current` adds the results file of this job as the newest run. A fork has a read-only token. This token is sufficient.
 
 ## Local use
 
@@ -68,7 +70,7 @@ With `--recent 1`, one slow run gives a regression. On shared runners this can b
 | `--github` | off | Read the artifacts of earlier runs from GitHub. |
 | `--repo OWNER/NAME` | `GITHUB_REPOSITORY` | The repository. |
 | `--workflow FILE` | all workflows | Workflow file name, for example `ci.yml`. |
-| `--branch NAME` | all branches | Branch of the runs. |
+| `--branch NAME` | all branches; the default branch with `--fail-on-regression` | Branch of the runs. |
 | `--artifact-prefix` | `pitcrew-results-` | Name prefix of the results artifacts. |
 | `--runs N` | 30 | Baseline runs, 1 to 100. |
 | `--recent N` | 1 | Recent runs, 1 to 10. |
@@ -120,4 +122,5 @@ Baseline: 10 runs. Recent: 1 runs. Threshold: 20% on p50.
 - Artifacts expire after the retention time of the repository. The default is 90 days.
 - One request lists the runs. One more request lists the artifacts of each run. One more request downloads each artifact. The downloads are cached in the cache folder of `pit`. In CI the cache is empty for each job, unless you cache the folder.
 - GitHub limits the API calls. At the rate limit, `pit laps` stops and uses the results it has.
-- At most 100 runs. An artifact larger than 100 MiB, or with more than 200 MiB of unpacked results, is skipped.
+- At most 100 runs. An artifact larger than 100 MiB is skipped. An artifact with more than 32 MiB of unpacked results or more than 1000 zip entries is skipped. A results file with a line longer than 1 MiB is skipped with a warning.
+- Step names come from the results. In the table, `pit laps` escapes Markdown and HTML characters and cuts each cell to 120 characters.
