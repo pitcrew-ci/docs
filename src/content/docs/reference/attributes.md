@@ -14,6 +14,10 @@ This page is generated from the `pit` repo (`docs/attributes.md`). Do not edit i
 | Name | Type | Stability | Description |
 | --- | --- | --- | --- |
 | `pitcrew.doctor.check` | string | development | Name of the diagnostic check. |
+| `pitcrew.garage.reason` | string | development | Short reason explaining why a setting was skipped or failed. |
+| `pitcrew.garage.result` | enum (`applied`, `skipped`, `failed`) | development | Outcome of a garage apply action. |
+| `pitcrew.garage.service` | string | development | Preset name of the service that garage changed. |
+| `pitcrew.garage.setting` | string | development | Server setting that garage applied or skipped. The value restart means a container restart. |
 | `pitcrew.nosync.kind` | enum (`fsync`, `fdatasync`, `sync`, `syncfs`, `msync`, `sync_file_range`, `open_sync`) | development | Intercepted sync call kind. |
 | `pitcrew.nosync.mode` | string | development | Operating mode of libnosync. |
 | `pitcrew.probe.schema` | string | development | Schema version reported by the pitcrew probe. |
@@ -34,6 +38,7 @@ This page is generated from the `pit` repo (`docs/attributes.md`). Do not edit i
 | Name | Stability | Description |
 | --- | --- | --- |
 | `pitcrew.doctor.finding` | development | Records a finding from a garage doctor check. |
+| `pitcrew.garage.apply` | development | Records the outcome of a single garage apply action. |
 | `pitcrew.telemetry.error` | development | Records that the telemetry command failed. The body holds a short reason. |
 | `pitcrew.telemetry.snapshot` | development | Records a runner telemetry snapshot from the probe. |
 | `pitcrew.undercut.action` | development | Records the outcome of a single undercut action. |
