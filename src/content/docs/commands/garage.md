@@ -52,7 +52,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 ### elasticsearch and opensearch
 
-- Env: `discovery.type=single-node`, `ingest.geoip.downloader.enabled=false`, `ES_JAVA_OPTS=-Xms512m -Xmx512m -XX:TieredStopAtLevel=1`
+- Env: `discovery.type=single-node`, `ingest.geoip.downloader.enabled=false`, `ES_JAVA_OPTS=-Xms512m -Xmx512m -XX:TieredStopAtLevel=1` (for opensearch the variable is `OPENSEARCH_JAVA_OPTS`, with the same value)
 - Index settings: `index.translog.durability=async`, `index.number_of_replicas=0`, `index.refresh_interval=-1`.
 - The host needs `vm.max_map_count>=262144`.
 
