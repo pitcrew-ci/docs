@@ -36,12 +36,15 @@ Run the same commands with the DSN of the local server. When the server runs on 
 
 ## Strategy
 
-| Server | File system | Strategy with `auto` | What the server does |
+`--strategy auto` reads `SHOW fsync` and the server version. It follows the measured times below. `pit` prints the chosen strategy and the reason on stderr.
+
+| Server | `fsync` | Strategy with `auto` | What the server does |
 | --- | --- | --- | --- |
 | before 15 | any | `legacy` | `CREATE DATABASE ... TEMPLATE`, with a checkpoint |
-| 15 to 17 | any | `wal_log` | copies the blocks through the WAL |
-| 18 and later | reflink (XFS, Btrfs, ZFS, APFS) | `clone` | `FILE_COPY` with `file_copy_method = clone` |
-| 18 and later | other or unknown | `wal_log` | copies the blocks through the WAL |
+| 15 and later | `off` | `file_copy` | copies the files, with a checkpoint |
+| 15 and later | `on` or unknown | `wal_log` | copies the blocks through the WAL |
+
+`auto` never picks `clone`. Use `--strategy clone` (PostgreSQL 18 and later) to set `file_copy_method = clone`. In our measurement it was not faster than `file_copy`.
 
 When the server refuses the strategy, `pit` retries one time without the clause, writes a warning and exits 0. The same happens with SQLSTATE `55006` (the template is in use): `pit` waits 200 ms and retries, up to 5 times.
 
@@ -49,7 +52,7 @@ When the server refuses the strategy, `pit` retries one time without the clause,
 
 The numbers come from one run of the integration test on one host. They are not a general result.
 
-- Host: p1, a Btrfs file system, PostgreSQL in a Docker container (`postgres:17` and `postgres:18`), data directory in a Docker volume. The test passed `--reflink yes`, because `pit` cannot see the file system of a container. The file system of the volume itself was not read (the check was denied), so Btrfs is an assumption from the Docker data root.
+- Host: p1, Btrfs, Docker; not a GitHub runner. PostgreSQL in a Docker container (`postgres:17` and `postgres:18`), data directory in a Docker volume. The test passed `--reflink yes` for `clone`, because `pit` cannot see the file system of a container. The file system of the volume itself was not read (the check was denied), so Btrfs is an assumption from the Docker data root.
 - Template: 50 tables with a primary key and an index. 30 clones for each strategy. Each time includes the connection. The numbers are p50 and p95 in milliseconds.
 - Migration: a new database and the 50 tables, made by SQL statements from a Go process. A real migration tool is slower.
 
@@ -65,12 +68,12 @@ What the numbers show:
 
 - With `fsync=off`, a clone is faster than a migration in all cases that we ran. With 2000 rows in each table it is about 20 times faster for `clone` and `file_copy`.
 - With `fsync=off`, `clone` is not measurably faster than `file_copy` on this host. The p50 values are inside the noise of the p95 values.
-- With `fsync=on`, `file_copy` and `clone` are slower than `wal_log` by a factor of about 8 to 12, and not faster than the migration. Use `--strategy wal_log` on a server that flushes to disk.
+- With `fsync=on`, `file_copy` and `clone` are slower than `wal_log` by a factor of about 8 to 12, and not faster than the migration. `auto` uses `wal_log` when fsync is on.
 - A tmpfs data directory (the `pit garage` preset) is not a reflink file system. We did not measure it.
 
 ## Containers and `--reflink`
 
-`pit` reads the file system only when the host of the DSN is local, and only when the data directory path exists on the host. For a container, the path does not exist on the host, so the result is `unknown`, and `auto` uses `wal_log`. Pass `--reflink yes` when you know that the volume is on a reflink file system.
+`pit` reads the file system only when the host of the DSN is local, and only when the data directory path exists on the host. For a container, the path does not exist on the host, so the result is `unknown`. The reflink value is only recorded in the results file. `auto` does not use it.
 
 ## A clone for each test file and for each worker
 
