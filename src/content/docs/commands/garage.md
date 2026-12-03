@@ -7,8 +7,9 @@ description: CI-safe settings for data stores.
 
 ```
 pit garage list
-pit garage preset NAME [--version V] [--format docker-args|compose|env|services] [--tmpfs-size 1g] [--no-tmpfs]
-pit garage apply SERVICE [--container NAME] [--restart] [--strict]
+pit garage preset NAME [--version V] [--format docker-args|compose|env|services]
+    [--tmpfs-size 1g] [--no-tmpfs] [--host-port N] [--no-ports] [--db-user U] [--no-command]
+pit garage apply SERVICE [--container NAME] [--restart] [--wait 60s] [--db-user U] [--strict]
 ```
 
 Formats: `docker-args`, `compose` (a Docker Compose fragment), `env` and `services` (a GitHub `services:` entry). The default format is `docker-args`.
@@ -55,14 +56,9 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 ## Service containers in GitHub Actions
 
-A `services:` entry in a GitHub workflow has `image`, `env`, `ports`, `volumes`, `options` and `credentials`. It has no `command` and no `entrypoint`. Thus the server flags of a preset cannot go in the entry.
+A `services:` entry in a GitHub workflow has `image`, `env`, `ports`, `volumes`, `options`, `credentials`, `command` and `entrypoint`. The GitHub.com workflow syntax page documents `command` and `entrypoint`. We did not find them on a GitHub Enterprise Server page, so the format has a switch for that case.
 
-Use two steps:
-
-1. Print the entry with `pit garage preset NAME --format services`. Copy it into the workflow.
-2. After the container starts, run `pit garage apply NAME`. It sets the flags that the entry cannot hold.
-
-The `services` format prints `image`, `env`, `ports` and `options`. The `options` string holds a sized `--tmpfs`, a health check and the label `pit.garage=NAME`. A comment names the flags that need `apply`.
+The `services` format prints `image`, `command`, `env`, `ports` and `options`. The `command` key holds the server flags of the preset. The `options` string holds a sized `--tmpfs`, a health check and the label `pit.garage=NAME`. With the `command` key, the service needs no further step.
 
 ```
 pit garage preset postgres --version 17 --format services --tmpfs-size 1g
@@ -72,6 +68,7 @@ pit garage preset postgres --version 17 --format services --tmpfs-size 1g
 services:
   postgres:
     image: postgres:17
+    command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1
     env:
       POSTGRES_INITDB_ARGS: --no-sync
       POSTGRES_PASSWORD: postgres
@@ -81,6 +78,20 @@ services:
 ```
 
 The command prints the comment lines before the `services:` line. They are not shown here.
+
+How the runner splits the `command` string into arguments is not documented. The Redis and Valkey flags have an empty value (`--save ""`). Check the first workflow run, or run `pit garage apply` after the start. It sets the same values.
+
+### GitHub Enterprise Server
+
+Use `--no-command` when the server has no `command` key. The entry then has `env` and `options` only. A comment names the server flags that are not in the entry. After the container starts, run `pit garage apply NAME`. It sets them (see below). PostgreSQL `wal_level` and `max_wal_senders` then need `--restart`, which is not possible with a tmpfs.
+
+### Ports, user and options
+
+- `--host-port N` sets the host port. The default is the port of the container (for example `5432:5432`). Two jobs on one self-hosted runner can clash on a fixed host port, so set a different port for each.
+- `--no-ports` leaves out `ports`. Use it when the job runs in a container.
+- `--db-user U` sets the user in the PostgreSQL health check and sets `POSTGRES_USER`. The default is `postgres`.
+- The flags `--tmpfs-size`, `--no-tmpfs`, `--host-port`, `--no-ports`, `--db-user` and `--no-command` act in the `services` format only. In another format, `pit` prints a warning.
+- `--version` takes an image tag: the characters `A-Z a-z 0-9 . _ -`, at most 128. The tag must not start with `.` or `-`.
 
 The tmpfs size is a flag: `--tmpfs-size` takes a number with `k`, `m` or `g`. The default is `1g`. The tmpfs uses RAM, so keep it smaller than the free memory of the runner. Use `--no-tmpfs` to leave it out. The tmpfs folder depends on the version. The PostgreSQL images declare a volume at the data path. For 17 and earlier it is `/var/lib/postgresql/data`. For 18 and later, and for no `--version` or `latest`, it is `/var/lib/postgresql`, because these images keep the data in a versioned folder below it. A tmpfs on the parent folder of a 17 image would be hidden by the volume.
 
@@ -93,6 +104,7 @@ jobs:
     services:
       postgres:
         image: postgres:17
+        command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1
         env:
           POSTGRES_INITDB_ARGS: --no-sync
           POSTGRES_PASSWORD: postgres
@@ -102,13 +114,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pitcrew-ci/action@v0
-      - run: pit garage apply postgres
       - run: go test ./...
 ```
 
 ### pit garage apply
 
-`pit garage apply SERVICE` changes a running container. It finds the container by the label `pit.garage=SERVICE`, then by the image name. Use `--container` with a name or an ID when no container, or more than one, matches.
+`pit garage apply SERVICE` changes a running container. Use it with `--no-command`, or when a setting is not in the `command` key. It finds the container by the label `pit.garage=SERVICE`, then by the image name. Use `--container` with a name or an ID when no container, or more than one, matches.
 
 | Service | Method |
 | --- | --- |
@@ -137,7 +148,7 @@ Redis and Valkey: `CONFIG SET save ""` and `CONFIG SET appendonly no`.
 Exit codes: 0 when no setting fails, 1 when a setting or a docker command fails, 2 for a usage error (an unknown service, or no container found). With `--strict`, a skipped setting gives exit 1. `apply` records each setting as a `pitcrew.garage.apply` event. The job summary shows them in a "Garage" table.
 
 :::note
-Tested: PostgreSQL 17 (reload, restart and `SHOW` of the values) and PostgreSQL 18 with a tmpfs (reload, and the refused restart). The MySQL, MariaDB, Redis and Valkey paths have unit tests with a fake docker only. They did not run against a real server.
+Tested: PostgreSQL 17 (reload, restart and `SHOW` of the values), PostgreSQL 18 with a tmpfs (reload, and the refused restart), and PostgreSQL 17 started with the same flags as the `command` key (`docker run`, then `SHOW`). No workflow ran on GitHub, so the `ports`, `options`, health check, label and `command` text are not proven there. The MySQL, MariaDB, Redis and Valkey paths have unit tests with a fake docker only. They did not run against a real server.
 :::
 
 ## Reported speedups
