@@ -7,7 +7,7 @@ description: Use pitcrew-ci/action in a workflow.
 v0.1, not released yet. The release files do not exist yet.
 :::
 
-The action is `pitcrew-ci/action`. Use it as `uses: pitcrew-ci/action@v1`.
+The action is `pitcrew-ci/action`. Use it as `uses: pitcrew-ci/action@v0`.
 
 It is a JavaScript action (node24) with a `post:` step. The post step writes the job summary. The action downloads the `pit` binary for a pinned version. It checks the SHA-256 sum, caches the file and puts `pit` on `PATH`. It uses no Docker image.
 
@@ -47,14 +47,14 @@ Install only:
 
 ```yaml
 steps:
-  - uses: pitcrew-ci/action@v1
+  - uses: pitcrew-ci/action@v0
 ```
 
 Pull requests, with a tmpfs folder for PostgreSQL data. The tmpfs is on the runner host, not in a service container:
 
 ```yaml
 steps:
-  - uses: pitcrew-ci/action@v1
+  - uses: pitcrew-ci/action@v0
     with:
       undercut: fast
       tmpfs: |
@@ -65,7 +65,7 @@ With telemetry and the results file:
 
 ```yaml
 steps:
-  - uses: pitcrew-ci/action@v1
+  - uses: pitcrew-ci/action@v0
     with:
       undercut: fast
       telemetry: true
@@ -76,7 +76,7 @@ Nightly, with no changes to the runner:
 
 ```yaml
 steps:
-  - uses: pitcrew-ci/action@v1
+  - uses: pitcrew-ci/action@v0
     with:
       undercut: durable
 ```
@@ -85,7 +85,7 @@ Send results to an OTLP endpoint from secrets:
 
 ```yaml
 steps:
-  - uses: pitcrew-ci/action@v1
+  - uses: pitcrew-ci/action@v0
     with:
       undercut: fast
   # ... your build and test steps ...
