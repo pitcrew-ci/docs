@@ -94,7 +94,8 @@ Limits that you must know:
 - The Jest clone is made in `beforeAll`. At import time `DATABASE_URL` already names the clone, but the clone does not exist yet. Do not connect at import time.
 - The pytest clone is shared by all tests of one process. Tests must clean their own data. The name has the process id, so two pytest runs on one server do not collide.
 - In Go, a package variable that reads `DATABASE_URL` gets the admin URL, because `TestMain` runs after the initialization of package variables. Read `DATABASE_URL` when the test connects.
-- If a test process is killed, its clone stays. `pit garage pg-template drop` removes it.
+- If a test process is killed, its clone stays. `pit garage pg-template drop` removes it. Each clone name has the process id and the start time, so a leftover clone never blocks the next run. Leftover clones use disk space until you run `drop`.
+- The helpers end open sessions with `WITH (FORCE)` only on PostgreSQL 13 or newer. On an older server they drop the clone without it, and an open session makes the drop fail.
 - The helpers were run against a real server only for Go. The Jest and pytest helpers have a syntax check only.
 
 ## Parallel jobs
