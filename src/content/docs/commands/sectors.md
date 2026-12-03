@@ -51,7 +51,7 @@ The command can also exit with 2. Then you cannot tell it from a usage error by 
 
 A failure of the sampling or of the results file never changes the exit code. `pit` prints one line on stderr.
 
-On Linux and macOS, `pit` catches SIGINT, SIGTERM, SIGHUP, SIGQUIT, SIGUSR1 and SIGUSR2. It sends each signal to the command. It waits for the command and then writes the results. When stdin is a terminal, `pit` does not send SIGINT, because the terminal sends it to the command. On Windows, `pit` ignores the interrupt while the command runs.
+On Linux and macOS, `pit` catches SIGINT, SIGTERM, SIGHUP, SIGQUIT, SIGUSR1 and SIGUSR2. When stdin is not a terminal, `pit` starts the command in its own process group and sends each signal to the whole group. With a terminal, it sends each signal to the command only. It waits for the command and then writes the results. When stdin is a terminal, `pit` does not send SIGINT, because the terminal sends it to the command. On Windows, `pit` ignores the interrupt while the command runs.
 
 :::caution
 If `pit` gets SIGKILL, it writes no results. GitHub cancels a job with SIGINT, then SIGTERM, then SIGKILL after a short time.
@@ -59,7 +59,7 @@ If `pit` gets SIGKILL, it writes no results. GitHub cancels a job with SIGINT, t
 
 ## Phases
 
-A phase is a part of a step. Call `pit sectors --mark PHASE` inside the command to start a phase. A phase ends at the next mark or at the end of the step. The time before the first mark is the phase `start`.
+A phase is a part of a step. Call `pit sectors --mark PHASE` inside the command to start a phase. `pit` keeps at most 1000 marks and reads at most 1 MiB of the marks file. A phase ends at the next mark or at the end of the step. The time before the first mark is the phase `start`.
 
 ```sh
 pit sectors --name ci -- sh -c '
@@ -104,6 +104,8 @@ In one measurement, a step of 65 s with `--interval 100ms` had 327 points and a 
 
 ## Limits
 
+- A command that does not start (126 or 127) writes the event `pitcrew.sectors.error` and no step span.
+- The size of the results file has no limit for all steps of a job. One step with 600 points can use about 2.5 MB.
 - Sampling works on Linux only. On other systems, the command runs and `pit` writes the step span and one warning on stderr.
 - The values are for the whole machine or container. Another job on the same host changes them. A cgroup source is a later task.
 - Some kernels and some containers have no `/proc/pressure`. Then there are no pressure metrics. The other metrics are there.
