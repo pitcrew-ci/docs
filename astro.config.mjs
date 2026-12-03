@@ -27,6 +27,7 @@ export default defineConfig({
             { label: "pit garage", slug: "commands/garage" },
             { label: "pit sectors", slug: "commands/sectors" },
             { label: "pit summary and export", slug: "commands/export" },
+            { label: "pit stewards", slug: "commands/stewards" },
           ],
         },
         { label: "Safety", slug: "safety" },
