@@ -1,0 +1,78 @@
+---
+title: Results
+description: The results file, the OTLP format and the environment variables.
+---
+
+:::note
+v0.1, not released yet. The release files do not exist yet.
+:::
+
+## Results folder
+
+`pit` picks the first value that is set:
+
+1. `$PIT_DIR`
+2. `$RUNNER_TEMP/pitcrew`
+3. `$XDG_STATE_HOME/pitcrew`
+4. `~/.local/state/pitcrew`
+
+The results file is `<results folder>/results.otlp.jsonl`. It has file mode 0600. Each line is one `ExportLogsServiceRequest`, `ExportMetricsServiceRequest` or `ExportTraceServiceRequest` in protojson. This is the OTel file exporter form.
+
+The results folder has two subfolders: `nosync` for records and `probe` for probe output.
+
+## Format
+
+The format is OTLP. The semantic conventions version is pinned to 1.45.0. The schema URL is `https://opentelemetry.io/schemas/1.45.0`. The CI/CD conventions have the status "development".
+
+Every resource has these attributes: `service.name=pit`, `service.version`, `cicd.pipeline.name`, `cicd.pipeline.run.id`, `cicd.pipeline.task.name`, `vcs.repository.url.full`, `vcs.ref.head.revision`, `host.arch` and `os.type`.
+
+## PitCrew attributes
+
+Own attributes start with `pitcrew.`.
+
+| Attribute | Values |
+| --- | --- |
+| `pitcrew.undercut.profile` | `fast`, `durable` |
+| `pitcrew.undercut.action` | `nosync`, `tmpfs`, `hygiene`, `static_check`, `fork_guard` |
+| `pitcrew.undercut.result` | `applied`, `skipped`, `failed` |
+| `pitcrew.undercut.reason` | text |
+| `pitcrew.nosync.mode` | `skip`, `count`, `off` |
+| `pitcrew.nosync.kind` | `fsync`, `fdatasync`, `sync`, `syncfs`, `msync`, `sync_file_range`, `open_sync` |
+| `pitcrew.probe.schema` | text |
+| `pitcrew.doctor.check` | text |
+
+Metrics:
+
+- `pitcrew.nosync.calls`, unit `{call}`
+- `pitcrew.nosync.duration`, unit `s`
+
+Events:
+
+- `pitcrew.undercut.action`
+- `pitcrew.telemetry.snapshot`
+- `pitcrew.doctor.finding`
+
+A full attribute reference comes later.
+
+## Nosync record format
+
+The library writes one `.rec` file for each process.
+
+- Line 1: `nosync-record 1`
+- Then: `pid N`, `mode M`, `comm NAME`
+- Then one line for each kind: `KIND CALLS NANOS`
+
+## Environment variables
+
+| Variable | Meaning |
+| --- | --- |
+| `PIT_DIR` | The results folder. |
+| `PIT_RELEASE_BASE` | The release base URL. For tests only. |
+| `NOSYNC_MODE` | `skip`, `count` or `off`. |
+| `NOSYNC_DIR` | The folder for nosync records. |
+| `LD_PRELOAD` | The library to load. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_EXPORTER_OTLP_PROTOCOL` | Used by `pit export`. |
+
+## Later
+
+A hosted service is planned. It will be an OTLP endpoint. It is not available.

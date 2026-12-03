@@ -1,0 +1,49 @@
+---
+title: Install
+description: How to install the pit CLI.
+---
+
+:::note
+v0.1, not released yet. The release files do not exist yet.
+:::
+
+`pit` is one static binary.
+
+## Release archives
+
+A release has these files:
+
+- `pit_<version>_<linux|darwin|windows>_<amd64|arm64>.tar.gz`. Windows uses `.zip`.
+- `checksums.txt` in `sha256sum` format.
+
+The version has no `v`. Download the archive for your system. Check it against `checksums.txt`. Put `pit` on your `PATH`.
+
+## Other ways
+
+- Go: `go install github.com/pitcrew-ci/pit/cmd/pit@latest`
+- Container image: `ghcr.io/pitcrew-ci/pit:<version>` and `:latest`. It supports linux/amd64 and linux/arm64.
+- Homebrew: later.
+
+Use the image on other CI systems and on your laptop. It runs read and analysis commands only. Host tuning does not use the image.
+
+In v0.1 the supported platforms are GitHub-hosted Linux x64 and arm64, and a plain Linux shell. GitLab and Kubernetes come after v0.1.
+
+## Check the install
+
+Run `pit version`. It prints `pit <version>`.
+
+## Downloads that pit makes
+
+`pit` downloads tool releases (libnosync and the probe) by a pinned version. It checks each file against `SHA256SUMS`.
+
+If the sum does not match, `pit` deletes the file and never loads it. It writes an ERROR log record. It exits with 0. With `--strict` it exits with 1.
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Success. This includes an optional action that `pit` skipped. |
+| 1 | A failure with `--strict`, or a failure of `export`. |
+| 2 | A usage error. |
+
+Next: [GitHub Action](/start/action/) or [pit undercut](/commands/undercut/).

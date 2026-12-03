@@ -1,0 +1,45 @@
+---
+title: pit summary and export
+description: Show and send the results.
+---
+
+:::note
+v0.1, not released yet. The release files do not exist yet.
+:::
+
+## pit summary
+
+`pit summary` first converts the nosync records in `<results>/nosync` to metrics. It does this once. It removes the converted `.rec` files.
+
+Then it writes markdown. In GitHub Actions the markdown goes to the job summary file. Else it goes to stdout.
+
+The markdown has these sections. An empty section is left out.
+
+- Undercut: a table of action, result and reason.
+- Sync calls: the top 25 programs by duration.
+- Doctor: the findings.
+- Runner: CPU, memory and OS.
+
+With no data, `pit summary` prints `No PitCrew results.`
+
+## pit export
+
+```
+pit export --format json|otlp-json [--out FILE]
+pit export --endpoint [URL] [--protocol http/protobuf|http/json]
+```
+
+- `--format` writes a file. Without `--out`, it writes to stdout.
+- `--endpoint` posts each batch to an OTLP endpoint. Without a URL, `pit` reads it from the environment.
+
+`pit` posts to `<URL>/v1/logs`, `<URL>/v1/metrics` and `<URL>/v1/traces`. gRPC is not in v0.1. An export error exits with 1.
+
+## Environment
+
+| Variable | Meaning |
+| --- | --- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | The endpoint URL. |
+| `OTEL_EXPORTER_OTLP_HEADERS` | Headers as `a=1,b=2`. |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` (default) or `http/json`. |
+
+See [Results](/results/).
