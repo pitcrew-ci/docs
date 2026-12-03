@@ -20,4 +20,4 @@ jobs:
       # A broken internal link fails the build.
       - run: npm run build
       - name: No forbidden word in the sources
-        run: "! grep -rniI "job[v]m" src"
+        run: '! grep -rniI "job[v]m" src'
