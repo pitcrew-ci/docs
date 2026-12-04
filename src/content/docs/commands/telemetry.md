@@ -28,6 +28,12 @@ The OTLP result has these parts:
 - One log record named `pitcrew.telemetry.snapshot`.
 - One span named `pit telemetry`.
 
+## The macOS section
+
+On macOS (pit v0.3.0 and later), the probe adds a `macos` section. `pit` keeps only these keys: `sip_status`, `spotlight_root`, `memory_pressure_level`, `page_size`, `pages_free`, `pages_active`, `pages_inactive`, `pages_wired`, `pages_compressed`, `pageins`, `pageouts`, `swapins`, `swapouts`, `mem_available_mb`, `rosetta_translated`, `rosetta_installed`, `root_fs_personality`, `root_solid_state`, `root_virtual`, `root_block_size`, `root_encrypted`, `ram_disks`, `softwareupdate_auto_check`, `timemachine_auto_backup`, `brew_prefix_kind`, `brew_version`, `xcode_version`, `hw_model`, `perflevel0_cpus`, `perflevel1_cpus`, `cachelinesize` and `l2cachesize`. The section holds no host name, user name, volume name, UUID or serial number.
+
+See [macOS](/start/macos/).
+
 ## Failure rule
 
 If the download or the probe fails, `pit` writes an ERROR log record named `pitcrew.telemetry.error`. It exits with 0. With `--strict` it exits with 1.
@@ -43,9 +49,14 @@ Each finding is a log record named `pitcrew.doctor.finding`.
 | `docker_json_log` | INFO | The Docker log driver is `json-file`. |
 | `dns_ndots` | WARN | The resolver `ndots` value is 5 or more. |
 | `cpu_quota` | INFO | The cgroup `cpu.max` is not `max`. |
+| `spotlight_on` | INFO | macOS: Spotlight indexes the root volume. Use `pit undercut --hygiene`. |
+| `memory_pressure` | WARN | macOS: the memory pressure level is warning or critical. Use a smaller RAM disk or a larger runner. |
+| `rosetta` | WARN | macOS: the probe ran under Rosetta. Use the arm64 build. |
+| `sip_off` | INFO | macOS: SIP is off. No action. Do not set `DYLD_INSERT_LIBRARIES` for the job. |
+| `no_docker` | INFO | macOS: no Docker server runs. Use `pit garage preset NAME --format brew`. |
 
 ## The probe alone
 
-You can use the probe without `pit`. The repo is `runner-probe`. The release files are `probe.sh`, `compare.py` and `SHA256SUMS`. The action is `pitcrew-ci/runner-probe@v0`. bash 3.2 (macOS) is not tested.
+You can use the probe without `pit`. The repo is `runner-probe`. The release files are `probe.sh`, `compare.py` and `SHA256SUMS`. The action is `pitcrew-ci/runner-probe@v0`. The probe runs on macOS in pit v0.3.0 and later. The standalone probe on bash 3.2 (macOS) is not tested.
 
 See [Results](/results/) for the file format.

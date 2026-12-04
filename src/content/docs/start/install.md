@@ -12,7 +12,7 @@ A release has these files:
 - `pit_<version>_<linux|darwin|windows>_<amd64|arm64>.tar.gz`. Windows uses `.zip`.
 - `checksums.txt` in `sha256sum` format.
 
-The version has no `v`. Linux is the supported platform in v0.1. The macOS and Windows archives are not tested yet. Download the archive for your system. Check it against `checksums.txt`. Put `pit` on your `PATH`.
+The version has no `v`. Linux and macOS (pit v0.3.0 and later) are supported. The Windows archive is not tested yet. See [macOS](/start/macos/). Download the archive for your system. Check it against `checksums.txt`. Put `pit` on your `PATH`.
 
 ## Other ways
 

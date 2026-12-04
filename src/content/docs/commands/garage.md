@@ -7,12 +7,20 @@ description: CI-safe settings for data stores.
 
 ```
 pit garage list
-pit garage preset NAME [--version V] [--format docker-args|compose|env|services]
+pit garage preset NAME [--version V] [--format docker-args|compose|env|services|args|conf|brew]
     [--tmpfs-size 1g] [--no-tmpfs] [--host-port N] [--no-ports] [--db-user U] [--no-command]
 pit garage apply SERVICE [--container NAME] [--restart] [--wait 60s] [--db-user U] [--strict]
 ```
 
 Formats: `docker-args`, `compose` (a Docker Compose fragment), `env` and `services` (a GitHub `services:` entry). The default format is `docker-args`.
+
+In pit v0.3.0 and later there are three more formats. They need no Docker, so they fit macOS:
+
+- `args`: the server arguments on one line, with no image. Example: `postgres -D "$PGDATA" $(pit garage preset postgres --format args)`.
+- `conf`: lines for the config file of the service. Append them to `postgresql.conf`, `my.cnf` or `redis.conf`.
+- `brew`: a shell script that installs the Homebrew formula, writes the settings and starts the service. It exists for `postgres`, `mysql`, `mariadb`, `redis` and `valkey`. `--version` selects the formula version.
+
+See [macOS](/start/macos/).
 
 :::caution
 For CI only. Never use these settings in production. Every preset carries this note.
@@ -22,7 +30,7 @@ For CI only. Never use these settings in production. Every preset carries this n
 
 ### postgres
 
-- Args: `-c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1`
+- Args: `-c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=512MB -c checkpoint_timeout=30min`
 - Env: `POSTGRES_INITDB_ARGS=--no-sync`
 - tmpfs: `/var/lib/postgresql/data` for PostgreSQL 17 and earlier. `/var/lib/postgresql` for 18 and later, and for no version or `latest`. Every format uses this rule. The `docker-args` output uses `--tmpfs`, which is a tmpfs in the container.
 - Run `ANALYZE` after seeding when autovacuum is off.
@@ -68,7 +76,7 @@ pit garage preset postgres --version 17 --format services --tmpfs-size 1g
 services:
   postgres:
     image: postgres:17
-    command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1
+    command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=512MB -c checkpoint_timeout=30min
     env:
       POSTGRES_INITDB_ARGS: --no-sync
       POSTGRES_PASSWORD: postgres
@@ -104,7 +112,7 @@ jobs:
     services:
       postgres:
         image: postgres:17
-        command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1
+        command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=512MB -c checkpoint_timeout=30min
         env:
           POSTGRES_INITDB_ARGS: --no-sync
           POSTGRES_PASSWORD: postgres
@@ -131,7 +139,9 @@ jobs:
 
 PostgreSQL settings:
 
-- A reload changes `fsync`, `synchronous_commit`, `full_page_writes`, `max_wal_size`, `checkpoint_timeout` and `random_page_cost`.
+- A reload changes `fsync`, `synchronous_commit`, `full_page_writes`, `max_wal_size` and `checkpoint_timeout`.
+- pit v0.3.0 and later do not set `random_page_cost`. The bench measured that this setting changes the order of rows that a query returns without `ORDER BY`. Some test suites expect one order, and their tests then fail. On the Keystone cell of the bench, the run time was the same with and without it.
+- `max_wal_size` is 512MB in pit v0.3.0 and later, so the WAL fits in the 1g tmpfs.
 - `wal_level` and `max_wal_senders` need a restart. Without `--restart`, `apply` skips them and says why.
 - With `--restart`, `apply` runs `docker restart` and waits until `pg_isready` answers. The wait limit is `--wait` (default 60 s).
 - `apply` does not restart a container that has a tmpfs. A restart removes the data and the file that `ALTER SYSTEM` wrote. The two settings stay skipped. The reload settings stay in effect.

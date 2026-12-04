@@ -24,6 +24,17 @@ The skip does not catch static binaries, setuid programs, io_uring, or a glibc a
 
 Kernel-level controls catch all binaries. Examples are tmpfs, OverlayFS `volatile`, ext4 without a journal and `vm.dirty_*` tuning. They need root. Only tmpfs is in v0.1.
 
+## macOS and persistent machines
+
+The macOS rules are in [macOS](/start/macos/). On a Mac that you own, or on a self-hosted runner, the changes of `pit undercut` stay after the job:
+
+- A RAM disk (`--tmpfs`) keeps memory until you detach it. `pit` never makes a RAM disk larger than 50 % of the memory.
+- Spotlight indexing is a setting for each volume. `--hygiene` turns it off for the volumes where it was on.
+- `pit` refuses these host changes on a persistent runner unless you give `--allow-persistent`.
+- Run `pit undercut --revert` after the job. It undoes the changes that the revert manifest lists. It is safe to run it more than once.
+
+`pit` never switches SIP off, never changes Gatekeeper, never changes a code signature, and never writes `DYLD_INSERT_LIBRARIES` to a global place.
+
 ## Data
 
 `pit` takes probe values through the probe redaction. It adds only these environment values:
