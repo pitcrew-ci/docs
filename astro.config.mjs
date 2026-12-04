@@ -33,6 +33,18 @@ export default defineConfig({
             { label: "pit stewards", slug: "commands/stewards" },
           ],
         },
+        {
+          label: "Recipes",
+          items: [
+            { label: "Overview", slug: "recipes" },
+            { label: "Python coverage", slug: "recipes/coverage-sysmon" },
+            { label: "pip without compile", slug: "recipes/pip-no-compile" },
+            { label: "Health start interval", slug: "recipes/health-start-interval" },
+            { label: "Seccomp no-sync", slug: "recipes/seccomp-no-sync" },
+            { label: "Stable times and prepull", slug: "recipes/stable-mtime-prepull" },
+            { label: "Native arm and cache mounts", slug: "recipes/native-arm-cache-mounts" },
+          ],
+        },
         { label: "Safety", slug: "safety" },
         { label: "Results", slug: "results" },
         { label: "Attribute reference", slug: "reference/attributes" },
