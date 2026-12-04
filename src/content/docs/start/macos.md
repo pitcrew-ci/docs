@@ -159,7 +159,7 @@ The two other new formats do not depend on the system:
 This is the `args` output for `postgres`:
 
 ```text
--c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=2GB -c checkpoint_timeout=30min -c random_page_cost=1.1
+-c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=512MB -c checkpoint_timeout=30min
 ```
 
 The settings in the config file need no library. For MySQL, start `mysqld` directly and not `mysqld_safe`. `mysqld_safe` is a shell script, so only its interpreter would get the library.
