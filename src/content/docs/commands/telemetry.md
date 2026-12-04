@@ -54,6 +54,10 @@ Each finding is a log record named `pitcrew.doctor.finding`.
 | `rosetta` | WARN | macOS: the probe ran under Rosetta. Use the arm64 build. |
 | `sip_off` | INFO | macOS: SIP is off. No action. Do not set `DYLD_INSERT_LIBRARIES` for the job. |
 | `no_docker` | INFO | macOS: no Docker server runs. Use `pit garage preset NAME --format brew`. |
+| `root_mount_options` | INFO | Linux (pit after v0.3.1): the ext4 or xfs options of `/` that change the cost of fsync: `nobarrier`, `data=`, `commit=`, `discard`. Compare them across runners before you compare nosync gains. |
+| `root_discard` | INFO | Linux (pit after v0.3.1): `/` uses online discard. A `rm -rf` of a large tree can be slow. Run `fstrim` on a schedule instead. |
+| `dpkg_unsafe_io` | INFO | Linux (pit after v0.3.1): dpkg has no `force-unsafe-io`, so an apt install does extra syncs. pit does not set this option. Measure it in a throwaway job first. |
+| `docker_store` | INFO | Linux (pit after v0.3.1): the Docker storage driver, and whether the containerd image store is in use. |
 
 ## The probe alone
 
