@@ -140,7 +140,7 @@ jobs:
 PostgreSQL settings:
 
 - A reload changes `fsync`, `synchronous_commit`, `full_page_writes`, `max_wal_size` and `checkpoint_timeout`.
-- pit v0.3.0 and later do not set `random_page_cost`. The bench measured that this setting changes the order of rows that a query returns without `ORDER BY`. Some test suites expect one order, and their tests then fail. The bench measured no speed gain from it.
+- pit v0.3.0 and later do not set `random_page_cost`. The bench measured that this setting changes the order of rows that a query returns without `ORDER BY`. Some test suites expect one order, and their tests then fail. On the Keystone cell of the bench, the run time was the same with and without it.
 - `max_wal_size` is 512MB in pit v0.3.0 and later, so the WAL fits in the 1g tmpfs.
 - `wal_level` and `max_wal_senders` need a restart. Without `--restart`, `apply` skips them and says why.
 - With `--restart`, `apply` runs `docker restart` and waits until `pg_isready` answers. The wait limit is `--wait` (default 60 s).
