@@ -8,10 +8,13 @@ description: Remove safe disk waits from a CI runner.
 ```
 pit undercut [--profile fast|durable] [--nosync skip|count|off] \
   [--tmpfs DIR:SIZE]... [--hygiene] [--check-bin NAME]... \
-  [--allow-fork] [--strict]
+  [--allow-fork] [--allow-persistent] [--ephemeral] [--revert] [--strict]
+pit undercut exec [--inherit] -- COMMAND [ARGUMENT...]
 ```
 
 Defaults: profile `fast`, nosync `skip`, no tmpfs, hygiene off, `--check-bin` is `go` and `docker`. Repeat `--check-bin NAME` for more names.
+
+pit v0.3.0 and later also run on macOS. See [macOS](/start/macos/). A section below names each macOS difference.
 
 `pit undercut` never asks a question. All root actions use `sudo -n`.
 
@@ -50,6 +53,39 @@ Modes: `skip` skips the sync calls and counts them. `count` only counts them. `o
 
 It uses `sudo -n systemctl stop` and `sudo -n systemctl mask`.
 
+## exec
+
+`pit undercut exec -- COMMAND` starts one program with the no-sync library. `pit` reads the library path from `PIT_NOSYNC_LIB`, which `pit undercut` writes. It inserts the library into that one program (`LD_PRELOAD` on Linux, `DYLD_INSERT_LIBRARIES` on macOS). Then `pit` replaces itself with the program.
+
+- `--inherit` (macOS): keep the library for one more program, for a launcher such as the Homebrew `python3`. `pit` sets `NOSYNC_INHERIT=1`. The library goes to one more program only.
+- When `PIT_NOSYNC_LIB` is not set (the durable profile, a pull request from a fork) or `pit` refuses the library, `pit` starts the program without the library.
+- Exit codes: the exit code of the program; 127 when the program is not found; 126 when `pit` cannot start it; 2 when there is no command.
+
+```sh
+pit undercut exec -- postgres -D "$PGDATA"
+go test -exec "pit undercut exec --" ./...
+```
+
+In the `go test` line, only the test binaries get the library. The Go toolchain has the hardened runtime.
+
+## macOS
+
+On macOS, `pit undercut` differs in these points:
+
+- nosync: `pit` does not insert the library into the job. It writes `PIT_NOSYNC_LIB`. Use `pit undercut exec` for each program. The five limits are on the [macOS](/start/macos/) page.
+- `--tmpfs DIR:SIZE` makes a RAM disk. The action name is `ramdisk`. The result is `skipped` when `SIZE` is more than 50 % of the memory. The reason text of an applied result includes the device name, so that you can run `hdiutil detach`.
+- `--hygiene` stops Spotlight indexing with `mdutil -i off`, for each volume where indexing is on.
+- `--check-bin NAME` warns when the program cannot get the library. The default list on macOS is `postgres`, `mysqld`, `redis-server`, `python3`, `node` and `go`. The action name is `inject_check`.
+- The speed gain on macOS is not measured yet.
+
+## Revert
+
+`pit undercut --revert` undoes the host changes that `pit` recorded in the revert manifest (`undercut-revert.json`). It is safe to run it more than once. The change kinds in the manifest are `unmask`, `umount`, `rmdir`, `ramdisk` and `spotlight`. The revert actions are `revert_unmask`, `revert_umount`, `revert_ramdisk` and `revert_spotlight`. On macOS, `ramdisk` entries detach a RAM disk that `pit` made, after checks of the device. `spotlight` entries turn indexing on again for the volumes that `pit` changed.
+
+## Persistent runners
+
+`pit` treats a runner as persistent when it is not in GitHub Actions, or when `RUNNER_ENVIRONMENT` is not `github-hosted`. On a persistent runner, `pit` refuses the host changes unless you give `--allow-persistent`. It uses the nosync mode `count` in place of `skip`. `--ephemeral` (or `PIT_RUNNER_EPHEMERAL=1`) means the runner ends with the job. On a persistent runner, the manifest is in `$XDG_STATE_HOME/pitcrew` or `~/.local/state/pitcrew`.
+
 ## Static binary check
 
 `--check-bin NAME` looks for a program in `PATH`. If it is a static ELF binary, `pit` reports: `static binary: LD_PRELOAD has no effect`. The nosync skip cannot apply to such a program.
@@ -71,7 +107,7 @@ For a `pull_request` or `pull_request_target` event from a fork, `fast` becomes 
 
 ## Records
 
-Each result is one log record named `pitcrew.undercut.action`. The attributes are `pitcrew.undercut.action` (`nosync`, `tmpfs`, `hygiene`, `static_check`, `fork_guard`), `pitcrew.undercut.result` (`applied`, `skipped`, `failed`), `pitcrew.undercut.reason` and `pitcrew.undercut.profile`. See [Results](/results/).
+Each result is one log record named `pitcrew.undercut.action`. The attributes are `pitcrew.undercut.action` (`nosync`, `tmpfs`, `hygiene`, `static_check`, `fork_guard`, and on macOS `ramdisk`, `inject_check`, `exec`), `pitcrew.undercut.result` (`applied`, `skipped`, `failed`), `pitcrew.undercut.reason` and `pitcrew.undercut.profile`. See [Results](/results/).
 
 ## Later, not in v0.1
 

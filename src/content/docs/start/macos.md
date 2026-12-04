@@ -103,6 +103,8 @@ The scope is one program. To wrap a program that a tool starts, put the wrapper 
 go test -exec "pit undercut exec --" ./...
 ```
 
+Only the test binaries get the library. The Go toolchain (`go`, `compile`, `link`) has the hardened runtime and does not get it.
+
 ### Launchers
 
 The Homebrew `python3` is a launcher. It starts the real program with `exec`, so the real program has no library. `--inherit` sets `NOSYNC_INHERIT=1` for the launcher. Each program that loads the library lowers the count by one, so the library goes to one more program only. `NOSYNC_INHERIT` is a count from 1 to 8 in `libnosync`, but `pit` sets it to 1 only.
@@ -139,7 +141,7 @@ jobs:
         run: go test -exec "pit undercut exec --" ./...
 ```
 
-This example needs pit v0.3.0 and later. The Go toolchain has the hardened runtime, so only the test programs can get the library.
+This example needs pit v0.3.0 and later. Only the test binaries get the library. The Go toolchain is hardened, so it does not get the library.
 
 ## Databases without Docker
 

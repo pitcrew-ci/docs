@@ -18,27 +18,69 @@ This page is generated from the `pit` repo (`docs/attributes.md`). Do not edit i
 | `pitcrew.garage.result` | enum (`applied`, `skipped`, `failed`) | development | Outcome of a garage apply action. |
 | `pitcrew.garage.service` | string | development | Preset name of the service that garage changed. |
 | `pitcrew.garage.setting` | string | development | Server setting that garage applied or skipped. The value restart means a container restart. |
-| `pitcrew.nosync.kind` | enum (`fsync`, `fdatasync`, `sync`, `syncfs`, `msync`, `sync_file_range`, `open_sync`) | development | Intercepted sync call kind. |
+| `pitcrew.garage.pg.database_count` | int | development | Number of databases that the operation made or dropped. |
+| `pitcrew.garage.pg.operation` | enum (`create`, `clone`, `drop`) | development | Operation of pit garage pg-template. |
+| `pitcrew.garage.pg.reflink` | enum (`yes`, `no`, `unknown`) | development | Whether the data directory of the server is on a reflink file system. |
+| `pitcrew.garage.pg.server_version_num` | int | development | Value of server_version_num of the PostgreSQL server. |
+| `pitcrew.garage.pg.strategy` | enum (`clone`, `file_copy`, `wal_log`, `legacy`) | development | Strategy that pit used to copy the template database. |
+| `pitcrew.laps.baseline.count` | int | development | Count of baseline runs that have a value for the step. |
+| `pitcrew.laps.baseline.p50` | double | development | Median duration of the step in the baseline runs, in seconds. |
+| `pitcrew.laps.baseline.p95` | double | development | 95th percentile duration of the step in the baseline runs, in seconds. |
+| `pitcrew.laps.ratio` | double | development | Recent duration divided by the baseline duration. |
+| `pitcrew.laps.recent.count` | int | development | Count of recent runs that have a value for the step. |
+| `pitcrew.laps.recent.duration` | double | development | Duration of the step in the recent runs, in seconds. |
+| `pitcrew.laps.stat` | enum (`p50`, `p95`) | development | Statistic that pit laps used for the comparison. |
+| `pitcrew.laps.step` | string | development | Label of the step that pit laps compared. |
+| `pitcrew.laps.verdict` | enum (`ok`, `regression`, `improvement`, `few_runs`, `no_recent`) | development | Verdict of pit laps for one step. |
+| `pitcrew.nosync.kind` | enum (`fsync`, `fdatasync`, `sync`, `syncfs`, `msync`, `sync_file_range`, `open_sync`, `fullfsync`, `barrierfsync`) | development | Intercepted sync call kind. |
 | `pitcrew.nosync.mode` | string | development | Operating mode of libnosync. |
+| `pitcrew.nosync.open_sync_files` | int | development | Number of files opened with O_SYNC or O_DSYNC. libnosync does not time their writes, so when this is above 0 the saving is unknown. |
+| `pitcrew.nosync.saving_max` | double | development | Upper bound, in seconds, of the time that skip mode saves. It is the measured time of the counted sync calls. It leaves out the write time of files that are open with O_SYNC or O_DSYNC; see pitcrew.nosync.open_sync_files. |
 | `pitcrew.probe.schema` | string | development | Schema version reported by the pitcrew probe. |
-| `pitcrew.undercut.action` | enum (`nosync`, `tmpfs`, `hygiene`, `static_check`, `fork_guard`) | development | Undercut action name. |
+| `pitcrew.sectors.cpu.mode` | enum (`user`, `system`, `iowait`, `idle`, `steal`) | development | CPU time mode. |
+| `pitcrew.sectors.disk.direction` | enum (`read`, `write`) | development | Direction of disk transfer. |
+| `pitcrew.sectors.exit_code` | int | development | Exit code of the command of the step. |
+| `pitcrew.sectors.phase` | string | development | Name of a phase inside a step. |
+| `pitcrew.sectors.psi.kind` | enum (`some`, `full`) | development | Kind of pressure stall. |
+| `pitcrew.sectors.resource` | enum (`cpu`, `memory`, `io`) | development | Resource of a pressure stall counter. |
+| `pitcrew.sectors.sample_count` | int | development | Number of samples that pit sectors kept for the step. |
+| `pitcrew.sectors.sample_interval` | double | development | Last sample period in seconds. |
+| `pitcrew.sectors.step` | string | development | Name of the step that pit sectors ran. |
+| `pitcrew.stewards.job` | string | development | Job ID in the workflow file. |
+| `pitcrew.stewards.level` | enum (`error`, `warning`, `note`) | development | Level of the finding. The levels are the SARIF levels. |
+| `pitcrew.stewards.rule.id` | string | development | Stable identifier of the lint rule. |
+| `pitcrew.stewards.rule.name` | string | development | Short name of the lint rule. |
+| `pitcrew.undercut.action` | enum (`nosync`, `tmpfs`, `hygiene`, `static_check`, `fork_guard`, `revert`, `revert_unmask`, `revert_umount`, `ramdisk`, `inject_check`, `exec`, `revert_ramdisk`, `revert_spotlight`) | development | Undercut action name. |
 | `pitcrew.undercut.profile` | enum (`fast`, `durable`) | development | Profile selected for the undercut run. |
 | `pitcrew.undercut.reason` | string | development | Short reason explaining why an action was skipped or failed. |
 | `pitcrew.undercut.result` | enum (`applied`, `skipped`, `failed`) | development | Outcome of an undercut action. |
+| `pitcrew.undercut.run` | string | development | Identifier of one pit undercut call outside GitHub Actions. All records of one call have the same value. pit summary shows only the latest value. |
 
 ## Metrics
 
 | Name | Instrument | Unit | Stability | Description |
 | --- | --- | --- | --- | --- |
 | `pitcrew.nosync.calls` | counter | `{call}` | development | Count of sync calls intercepted by libnosync. |
-| `pitcrew.nosync.duration` | histogram | `s` | development | Duration of sync calls observed by libnosync. |
+| `pitcrew.nosync.duration` | counter | `s` | development | Duration of sync calls observed by libnosync. |
+| `pitcrew.sectors.cpu.time` | counter | `s` | development | CPU time of the machine during the step. |
+| `pitcrew.sectors.disk.busy_time` | counter | `s` | development | Time that whole disks were busy during the step. |
+| `pitcrew.sectors.disk.io` | counter | `By` | development | Bytes that whole disks transferred during the step. |
+| `pitcrew.sectors.memory.available` | gauge | `By` | development | Available memory during the step. |
+| `pitcrew.sectors.memory.dirty` | gauge | `By` | development | Dirty page memory during the step. |
+| `pitcrew.sectors.memory.writeback` | gauge | `By` | development | Memory under writeback during the step. |
+| `pitcrew.sectors.psi.stall_time` | counter | `s` | development | Pressure stall time of the machine during the step. |
 
 ## Events
 
 | Name | Stability | Description |
 | --- | --- | --- |
-| `pitcrew.doctor.finding` | development | Records a finding from a garage doctor check. |
+| `pitcrew.doctor.finding` | development | Records a finding from a telemetry doctor check. |
 | `pitcrew.garage.apply` | development | Records the outcome of a single garage apply action. |
+| `pitcrew.garage.pg.fallback` | development | Records that the server refused the strategy and pit made the clone without a strategy clause. |
+| `pitcrew.laps.verdict` | development | Records a regression or an improvement that pit laps found for one step. |
+| `pitcrew.nosync.verdict` | development | Records what skip mode saves at most, from the calls that count mode measured. |
+| `pitcrew.sectors.error` | development | Records that the command of a step did not start. The body holds a short reason. |
+| `pitcrew.stewards.finding` | development | Records one finding of pit stewards lint. The body holds the message. |
 | `pitcrew.telemetry.error` | development | Records that the telemetry command failed. The body holds a short reason. |
 | `pitcrew.telemetry.snapshot` | development | Records a runner telemetry snapshot from the probe. |
 | `pitcrew.undercut.action` | development | Records the outcome of a single undercut action. |

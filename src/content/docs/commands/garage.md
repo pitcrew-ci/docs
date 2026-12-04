@@ -7,12 +7,20 @@ description: CI-safe settings for data stores.
 
 ```
 pit garage list
-pit garage preset NAME [--version V] [--format docker-args|compose|env|services]
+pit garage preset NAME [--version V] [--format docker-args|compose|env|services|args|conf|brew]
     [--tmpfs-size 1g] [--no-tmpfs] [--host-port N] [--no-ports] [--db-user U] [--no-command]
 pit garage apply SERVICE [--container NAME] [--restart] [--wait 60s] [--db-user U] [--strict]
 ```
 
 Formats: `docker-args`, `compose` (a Docker Compose fragment), `env` and `services` (a GitHub `services:` entry). The default format is `docker-args`.
+
+In pit v0.3.0 and later there are three more formats. They need no Docker, so they fit macOS:
+
+- `args`: the server arguments on one line, with no image. Example: `postgres -D "$PGDATA" $(pit garage preset postgres --format args)`.
+- `conf`: lines for the config file of the service. Append them to `postgresql.conf`, `my.cnf` or `redis.conf`.
+- `brew`: a shell script that installs the Homebrew formula, writes the settings and starts the service. It exists for `postgres`, `mysql`, `mariadb`, `redis` and `valkey`. `--version` selects the formula version.
+
+See [macOS](/start/macos/).
 
 :::caution
 For CI only. Never use these settings in production. Every preset carries this note.
