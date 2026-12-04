@@ -76,7 +76,7 @@ On macOS, `pit undercut` differs in these points:
 - `--tmpfs DIR:SIZE` makes a RAM disk. The action name is `ramdisk`. The result is `skipped` when `SIZE` is more than 50 % of the memory. The reason text of an applied result includes the device name, so that you can run `hdiutil detach`.
 - `--hygiene` stops Spotlight indexing with `mdutil -i off`, for each volume where indexing is on.
 - `--check-bin NAME` warns when the program cannot get the library. The default list on macOS is `postgres`, `mysqld`, `redis-server`, `python3`, `node` and `go`. The action name is `inject_check`.
-- The speed gain on macOS is not measured yet.
+- The measured macOS gain is on the [macOS page](/start/macos/#measured-gain).
 
 ## Revert
 

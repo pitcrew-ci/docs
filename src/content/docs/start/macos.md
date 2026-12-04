@@ -192,7 +192,7 @@ The reason text of the result includes the device name. To remove the RAM disk b
 
 ## Spotlight
 
-`--hygiene` stops Spotlight indexing. `pit` runs `mdutil -i off` for each volume where indexing is on. Spotlight indexing is a setting for each volume, so a volume that `pit` did not change keeps its state. `pit` records each volume in the revert manifest, and `pit undercut --revert` turns indexing on again for these volumes only. A short job can lose time, because the `mdutil` command takes time. This cost is not measured by us.
+`--hygiene` stops Spotlight indexing. `pit` runs `mdutil -i off` for each volume where indexing is on. Spotlight indexing is a setting for each volume, so a volume that `pit` did not change keeps its state. `pit` records each volume in the revert manifest, and `pit undercut --revert` turns indexing on again for these volumes only. A short job can lose time, because the `mdutil` command takes time. On the GitHub runners, `mdutil` took 0.4 s to 1.7 s (one run on each runner, 2026-12-04).
 
 ## Persistent Macs
 
