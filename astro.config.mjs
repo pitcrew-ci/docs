@@ -17,6 +17,7 @@ export default defineConfig({
           items: [
             { label: "Install", slug: "start/install" },
             { label: "GitHub Action", slug: "start/action" },
+            { label: "macOS", slug: "start/macos" },
           ],
         },
         {

@@ -7,7 +7,7 @@ The action is `pitcrew-ci/action`. Use it as `uses: pitcrew-ci/action@v0`.
 
 It is a JavaScript action (node24) with a `post:` step. The post step writes the job summary. The action downloads the `pit` binary for a pinned version. It checks the SHA-256 sum, caches the file and puts `pit` on `PATH`. It uses no Docker image.
 
-With no inputs, the action only installs `pit`. Linux is the supported platform in v0.1. The install also runs on macOS and Windows runners. macOS and Windows are not tested yet. Host tuning is for Linux only.
+With no inputs, the action only installs `pit`. Linux is the supported platform in v0.1. The install also runs on Windows runners, which are not tested yet. On macOS, `pit undercut` works in pit v0.3.0 and later. See [macOS](/start/macos/). The tuning of Linux units and `tmpfs` mounts is for Linux only.
 
 ## Inputs
 
