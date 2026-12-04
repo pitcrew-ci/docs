@@ -9,15 +9,17 @@ The filter gives no durability. A sync call returns 0 and writes nothing. Use it
 
 ## What to add
 
-The filter makes `fsync`, `fdatasync`, `syncfs`, `sync`, `sync_file_range` and `msync` return 0 with no work. It has two targets. Both need pit 0.4.0 or later and a Linux runner.
+The filter makes `fsync`, `fdatasync`, `syncfs`, `sync`, `sync_file_range` and `msync` return 0 with no work. It has two targets. Both need pit 0.4.1 or later and a Linux runner. The action `pitcrew-ci/action@v0` uses pit 0.4.1 from action 0.4.1.
 
-First, run `pit undercut --seccomp file` in an earlier step. It writes the profile file and sets `PIT_SECCOMP_PROFILE` and `PIT_SECCOMP` for later steps.
+First, set `seccomp: file` on the action. The action runs `pit undercut --seccomp file`. pit writes the profile file and sets `PIT_SECCOMP_PROFILE` and `PIT_SECCOMP` for later steps. The input needs an `undercut` profile.
 
 ```yaml
 steps:
   - uses: pitcrew-ci/action@v0
-  - name: Set up the seccomp filter
-    run: pit undercut --seccomp file
+    with:
+      undercut: fast
+      seccomp: file
+  # The variables are set from the next step on.
   # Target 1: a container that a later step starts
   - name: Container run
     run: docker run --security-opt "seccomp=$PIT_SECCOMP_PROFILE" IMAGE
