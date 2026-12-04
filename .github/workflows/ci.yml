@@ -1,23 +1,92 @@
 name: ci
 
+# A/B scaffold for the dogfood experiment D1. This file lives on the branch
+# ab/d1 only. It never goes to main.
+#
+# Arms of the job "build":
+#   today     the build job of main: npm ci with no cache.
+#   nm        node_modules from a cache keyed on the lock file; npm ci on a miss only.
+#   quiet     today, plus pit undercut --profile durable --npm-env quiet.
+#   npmcache  setup-node with cache: npm (the ~/.npm cache), then npm ci.
+
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: Rounds per arm
+        default: "6"
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - id: p
+        env:
+          ROUNDS: ${{ inputs.rounds }}
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          n = int(os.environ["ROUNDS"])
+          m = []
+          for r in range(1, n + 1):
+              arms = ["today", "nm", "quiet", "npmcache"]
+              if r % 2 == 0:
+                  arms.reverse()
+              for a in arms:
+                  m.append({"arm": a, "round": r})
+          print("m=" + json.dumps({"include": m}))
+          EOF
+
+  warm:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+          cache: npm
       - run: npm ci
-      # The build runs the starlight-links-validator plugin.
-      # A broken internal link fails the build.
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules
+          key: ab-d1-nm-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
+
+  build:
+    needs: [plan, warm]
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.m) }}
+    name: build ${{ matrix.arm }} r${{ matrix.round }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: PitCrew (quiet)
+        if: matrix.arm == 'quiet'
+        uses: pitcrew-ci/action@634959f3d55fd6f37d23d62039d78954a5873cfe # v0.4.2
+        with:
+          undercut: durable
+          npm-env: quiet
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: ${{ matrix.arm == 'npmcache' && 'npm' || '' }}
+      - name: Restore node_modules
+        id: nm
+        if: matrix.arm == 'nm'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules
+          key: ab-d1-nm-${{ runner.os }}-${{ runner.arch }}-node24-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
+      - name: npm ci
+        if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci
       - run: npm run build
       - name: No forbidden word in the sources
         run: '! grep -rniI --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude=package-lock.json "job[v]m" .'
