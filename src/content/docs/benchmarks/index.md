@@ -47,7 +47,7 @@ A GitHub-hosted result does not transfer to other platforms. A platform with a s
 | `r-nest-install` | R | NestJS: npm ci and build | [real-world](/benchmarks/real-world/) | pit: no clear difference | no clear difference |
 | `n-cpu-go` | N | CPU-bound build: go build | [limits](/benchmarks/limits/) | pit: No gain | no clear difference |
 | `n-cpu-rust` | N | CPU-bound build: cargo build --release | [limits](/benchmarks/limits/) | pit: No gain | no clear difference |
-| `n-npm` | N | Package install: npm ci | [limits](/benchmarks/limits/) | pit: No gain | Not measured |
+| `n-npm` | N | Package install: npm ci | [limits](/benchmarks/limits/) | pit: No gain | no clear difference |
 | `n-apt` | N | apt-get install under sudo | [limits](/benchmarks/limits/) | nosync: No gain | no clear difference |
 | `n-docker-build` | N | docker build with 30 small RUN layers | [limits](/benchmarks/limits/) | nosync: No gain | no clear difference |
 | `n-in-memory` | N | Workloads that are in memory already | [limits](/benchmarks/limits/) | pit: No gain | no clear difference |

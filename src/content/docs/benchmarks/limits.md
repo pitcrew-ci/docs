@@ -15,7 +15,7 @@ Result words: No gain, Smaller gain, Breaks, Not supported, Not measured.
 | --- | --- | --- | --- | --- | --- |
 | CPU-bound build: go build (`n-cpu-go`) | pit | No gain | No gain | saved (s) 0.03 [-0.15, 0.22]; jobs / pairs 15 / 30; measured (campaign 2026-12-pit-0.3.1, 2026-12-05, pit 0.3.1, runner ubuntu-24.04) | pit removes disk waits only. Use the count mode to see the sync time first. |
 | CPU-bound build: cargo build --release (`n-cpu-rust`) | pit | No gain | No gain | saved (s) 0.01 [-0.15, 0.07]; jobs / pairs 15 / 30; measured (campaign 2026-12-pit-0.3.1, 2026-12-05, pit 0.3.1, runner ubuntu-24.04) | pit removes disk waits only. Use the count mode to see the sync time first. |
-| Package install: npm ci (`n-npm`) | pit | No gain | Not measured | - | npm makes few sync calls. |
+| Package install: npm ci (`n-npm`) | pit | No gain | No gain | saved (s) -0.15 [-0.60, 0.12]; jobs / pairs 15 / 30; measured (campaign 2026-12-pit-0.3.1, 2026-12-05, pit 0.3.1, runner ubuntu-24.04) | npm makes few sync calls. |
 | apt-get install under sudo (`n-apt`) | nosync | No gain | No gain | saved (s) 0.07 [-0.07, 0.34]; jobs / pairs 15 / 30; measured (campaign 2026-12-pit-0.3.1, 2026-12-05, pit 0.3.1, runner ubuntu-24.04) | The result differs in a container job that runs as root. |
 | docker build with 30 small RUN layers (`n-docker-build`) | nosync | No gain | No gain | saved (s) -0.00 [-0.01, 0.01]; jobs / pairs 15 / 60; measured (campaign 2026-12-pit-0.3.1, 2026-12-05, pit 0.3.1, runner ubuntu-24.04) | nosync cannot reach the Docker daemon. |
 | Workloads that are in memory already (`n-in-memory`) | pit | No gain | No gain | saved (s) 0.01 [-0.03, 0.03]; jobs / pairs 15 / 60; measured (campaign 2026-12-pit-0.3.1, 2026-12-05, pit 0.3.1, runner ubuntu-24.04) | Nothing is left to remove. |
@@ -29,7 +29,7 @@ Result words: No gain, Smaller gain, Breaks, Not supported, Not measured.
 | Durability test with dm-flakey (`n-crash`) | off | Works as designed | Works as designed | ok 18 | Use the durable profile for crash tests and for nightly runs. |
 | Durability test with dm-flakey (`n-crash`) | nosync | Breaks | Breaks | expected_fail 18 | Use the durable profile for crash tests and for nightly runs. |
 | O_DIRECT writes (`n-odirect`) | fio | Smaller gain | Smaller gain | ok 18 | Do not set O_DIRECT with the preset. |
-| O_DIRECT writes (`n-odirect`) | mysql-odirect-tmpfs | Not measured | Not measured | ok 18 | Do not set O_DIRECT with the preset. |
+| O_DIRECT writes (`n-odirect`) | mysql-odirect-tmpfs | Not measured | Check passed | ok 18 | Do not set O_DIRECT with the preset. |
 | tmpfs smaller than the data (`n-tmpfs-small`) | check | Breaks | Breaks | ok 18 | Set a size with a margin. |
 | tmpfs larger than the memory limit (`n-tmpfs-oom`) | check | Breaks | Breaks | ok 18 | tmpfs data uses RAM. Keep the size below the free memory. |
 | Pull request from a fork (`n-fork-guard`) | check | Works as designed | Works as designed | ok 18 | This is a safety rule, not an error. |

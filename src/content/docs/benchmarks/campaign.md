@@ -44,9 +44,10 @@ Other jobs of the same campaign got HTTP 429 from Maven Central: `r-spring-1` of
 
 The bench did not measure these cells. The tables show them as "Not measured".
 
-- `n-npm`: package install with `npm ci`.
 - `n-macos`: macOS runner, as a limit cell. The [macOS runners](/benchmarks/macos/) page has the results of the suite M cells.
 - `n-windows`: Windows runner. This version does not support Windows.
+
+The cell `n-npm` (package install with `npm ci`) has data. It uses the jobs of `r-nest-install`: 15 jobs, result "no clear difference".
 
 See the [limits](/benchmarks/limits/) page and the [method](/benchmarks/method/) page for details.
 
