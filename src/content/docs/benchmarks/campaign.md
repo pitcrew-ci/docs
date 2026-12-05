@@ -32,7 +32,13 @@ When a job ran more than once, the bench keeps the newest artifact of each name.
 
 ## Skipped job
 
-The bench skipped one job: `d-tc-java-2` of window w2, in run [47321888541](https://github.com/pitcrew-ci/bench/actions/runs/47321888541). The job has no data file. The cause is the HTTP 429 answer of Maven Central. The Testcontainers for Java cell has data from the other jobs.
+The bench skipped one job: `d-tc-java-2` of window w2, in run [47321888541](https://github.com/pitcrew-ci/bench/actions/runs/47321888541). The job has no data file. In this job, Maven could not resolve a plugin from Maven Central. The Maven log has this line:
+
+```text
+[ERROR] No plugin found for prefix 'dependency' in the current project and in the plugin groups [org.apache.maven.plugins, org.codehaus.mojo]
+```
+
+Other jobs of the same campaign got HTTP 429 from Maven Central: `r-spring-1` of window w1 and `r-spring-3` of window w3. A rate limit is the likely cause for `d-tc-java-2`. This is not proven for this job. The Testcontainers for Java cell has data from the other jobs.
 
 ## Not measured
 
