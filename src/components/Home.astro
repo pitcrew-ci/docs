@@ -1,0 +1,423 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// The home page. src/content/docs/index.mdx renders it on a `template: splash` page.
+// Each fact here comes from the pit README or from a docs page. Check them when one changes.
+import BenchPanel from "./home/BenchPanel.astro";
+import Icon from "./home/Icon.astro";
+
+const install = [
+  { how: "Homebrew (macOS and Linux)", code: "brew install --cask pitcrew-ci/tap/pit" },
+  {
+    how: "Release archive",
+    link: { href: "https://github.com/pitcrew-ci/pit/releases", text: "github.com/pitcrew-ci/pit/releases" },
+  },
+  { how: "Go", code: "go install github.com/pitcrew-ci/pit/cmd/pit@latest" },
+  { how: "Container image", code: "ghcr.io/pitcrew-ci/pit" },
+  { how: "GitHub Actions", code: "uses: pitcrew-ci/action@v0" },
+];
+---
+
+<div class="pc-home not-content">
+  <section class="hero">
+    <div class="pitch">
+      <!-- The page title is the h1. It has the same text, so this copy is for the eye only. -->
+      <p class="headline" aria-hidden="true">
+        Faster CI jobs <span>in any CI system or shell</span>
+      </p>
+      <p class="lead">
+        PitCrew makes CI jobs faster and measures the result. Each number on this page has a public run.
+      </p>
+      <p class="cta">
+        <a class="btn" href="/start/install/"><Icon name="install" />Install</a>
+        <a class="btn ghost" href="/benchmarks/"><Icon name="benchmarks" />Benchmarks</a>
+      </p>
+    </div>
+    <BenchPanel />
+  </section>
+
+  <section class="band" aria-labelledby="pc-parts">
+    <h2 id="pc-parts">The parts</h2>
+    <div class="parts">
+      <article class="part">
+        <header><b>PART 01</b><span class="lbl">Tools</span></header>
+        <div class="in">
+          <h3>Tools</h3>
+          <ul>
+            <li>
+              <Icon name="nosync" />
+              <span><code>libnosync</code> is a library that skips fsync calls in CI jobs where data loss is safe.</span>
+            </li>
+            <li>
+              <Icon name="runner-probe" />
+              <span><code>runner-probe</code> reads facts about a CI runner: CPU, disks, file system, clock.</span>
+            </li>
+          </ul>
+        </div>
+        <p class="more">
+          <a href="/commands/undercut/">pit undercut</a>
+          <a href="/commands/telemetry/">pit telemetry</a>
+        </p>
+      </article>
+      <article class="part">
+        <header><b>PART 02</b><span class="lbl">CLI</span></header>
+        <div class="in">
+          <h3>The pit CLI</h3>
+          <ul>
+            <li>
+              <Icon name="wheel-gun" />
+              <span><code>pit</code> is one static binary. It installs and runs the tools.</span>
+            </li>
+            <li>
+              <Icon name="results" />
+              <span>It writes all results as OpenTelemetry (OTLP) data.</span>
+            </li>
+          </ul>
+        </div>
+        <p class="more">
+          <a href="/start/install/">Install</a>
+          <a href="/results/">Results</a>
+        </p>
+      </article>
+      <article class="part">
+        <header><b>PART 03</b><span class="lbl">Integrations</span></header>
+        <div class="in">
+          <h3>Integrations</h3>
+          <ul>
+            <li>
+              <Icon name="github-action" />
+              <span>GitHub Actions: <code>pitcrew-ci/action</code> installs <code>pit</code> and runs it in a workflow.</span>
+            </li>
+            <li>
+              <span class="no-icon" aria-hidden="true"></span>
+              <span>Any CI system or shell: <code>pit</code> prints <code>export</code> lines. Use <code>eval</code> to set them in the shell.</span>
+            </li>
+          </ul>
+        </div>
+        <p class="more">
+          <a href="/start/action/">GitHub Action</a>
+          <a href="/start/other-ci/">Other CI systems</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="pc-install">
+    <h2 id="pc-install">Install</h2>
+    <div class="inst">
+      <div class="text">
+        <p>Use one of these ways to install <code>pit</code>.</p>
+        <p>Then run <code>pit version</code>. It prints <code>pit &lt;version&gt;</code>.</p>
+        <p>
+          Read <a href="/safety/">Safety</a> before you use PitCrew. See <a href="/start/install/">Install</a> for the
+          release files and the checksums.
+        </p>
+      </div>
+      <dl class="ways">
+        {
+          install.map((w) => (
+            <div>
+              <dt>{w.how}</dt>
+              <dd>{w.code ? <code>{w.code}</code> : <a href={w.link!.href}>{w.link!.text}</a>}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <p class="about">
+      PitCrew is open source. The licence is Apache-2.0.
+    </p>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="/start/install/">Install</a></li>
+        <li><a href="/start/action/">GitHub Action</a></li>
+        <li><a href="/start/other-ci/">Other CI systems</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Read">
+      <h2>Read</h2>
+      <ul>
+        <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/safety/">Safety</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Project">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://github.com/pitcrew-ci">GitHub</a></li>
+        <li><a href="https://github.com/pitcrew-ci/pit/releases">Releases</a></li>
+        <li><a href="/credits/">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</div>
+
+<style>
+  .pc-home {
+    color: var(--pc-ink);
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    padding-bottom: 2rem;
+  }
+  p,
+  ul,
+  dl,
+  dd {
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.9em;
+  }
+  a {
+    color: var(--pc-link);
+    text-underline-offset: 3px;
+  }
+  .lbl {
+    font: 500 0.6875rem/1.3 var(--__sl-font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pc-steel);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem);
+    border: 1.5px solid var(--pc-ink);
+    background-color: var(--pc-paper);
+    background-image:
+      linear-gradient(var(--pc-rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--pc-rule) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+  @media (min-width: 62rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+  }
+  .pitch {
+    min-width: 0;
+  }
+  .headline {
+    font: 800 clamp(3rem, 1.9rem + 4.9vw, 5.25rem) / 0.88 var(--pc-font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.004em;
+  }
+  .headline span {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 0.42em;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--pc-steel);
+  }
+  .lead {
+    margin-top: 1.4rem;
+    max-width: 50ch;
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+    line-height: 1.55;
+    /* The text is on the grid lines of the hero. A plain ground keeps it clear. */
+    background: var(--pc-paper);
+    box-shadow: 0 0 0 0.35rem var(--pc-paper);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.1rem;
+    border: 1.5px solid var(--pc-ink);
+    background: var(--pc-ink);
+    color: var(--pc-paper);
+    font: 700 1.0625rem/1 var(--pc-font-display);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn.ghost {
+    background: var(--pc-paper);
+    color: var(--pc-ink);
+  }
+  .btn:hover {
+    box-shadow: 3px 3px 0 var(--pc-steel);
+  }
+
+  /* ---------- Bands ---------- */
+  .band > h2,
+  .ft h2 {
+    font-family: var(--pc-font-display);
+  }
+  .band > h2 {
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1.5px solid var(--pc-ink);
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .part {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1.5px solid var(--pc-ink);
+    background: var(--pc-sheet);
+  }
+  .part header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1.5px solid var(--pc-ink);
+  }
+  .part header b {
+    font: 800 1.1875rem/1 var(--pc-font-stencil);
+    letter-spacing: 0.06em;
+  }
+  .part .in {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    flex: 1;
+    padding: 1.1rem 0.9rem 1.2rem;
+  }
+  .part h3 {
+    margin: 0;
+    font: 800 1.875rem/1 var(--pc-font-display);
+    text-transform: uppercase;
+  }
+  .part li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    padding: 0.55rem 0;
+    border-top: 1.5px solid var(--pc-rule);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .part li :global(.pc-icon) {
+    margin-top: 0.1rem;
+    font-size: 1.05rem;
+  }
+  .part li span {
+    min-width: 0;
+  }
+  /* The brand kit has no icon with this meaning. The space keeps the text in line. */
+  .part li .no-icon {
+    flex: none;
+    width: 1.3125rem;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding: 0.7rem 0.9rem;
+    border-top: 1.5px solid var(--pc-ink);
+    font: 500 0.8125rem/1.4 var(--__sl-font-mono);
+  }
+
+  /* ---------- Install ---------- */
+  .inst {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  @media (min-width: 62rem) {
+    .inst {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+  .inst .text {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 52ch;
+  }
+  .ways {
+    border: 1.5px solid var(--pc-ink);
+    background: var(--pc-code-bg);
+    color: var(--pc-code-ink);
+  }
+  .ways > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .ways > div + div {
+    border-top: 1px solid #343a40;
+  }
+  .ways dt {
+    font: 500 0.6875rem/1.5 var(--__sl-font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pc-code-dim);
+  }
+  .ways dd {
+    min-width: 0;
+    font: 400 0.84rem/1.5 var(--__sl-font-mono);
+    overflow-wrap: anywhere;
+  }
+  .ways code {
+    font-size: 1em;
+  }
+  .ways a {
+    color: var(--pc-code-str);
+  }
+
+  /* ---------- Footer ---------- */
+  .ft {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1.5px solid var(--pc-ink);
+    font-size: 0.9rem;
+  }
+  .ft .about {
+    color: var(--pc-steel);
+    max-width: 30ch;
+  }
+  .ft h2 {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pc-steel);
+  }
+  .ft ul {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ft a {
+    color: var(--pc-ink);
+  }
+</style>

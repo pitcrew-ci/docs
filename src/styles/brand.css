@@ -1,0 +1,347 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * PitCrew brand "Witness Mark" for Starlight.
+ * The source of the palette and of the fonts is the brand kit:
+ * https://github.com/pitcrew-ci/.github/tree/main/brand
+ * scripts/check-contrast.mjs reads the two colour blocks of this file.
+ * Keep each colour as a 6-digit hex value or as a var() of a colour in the same block.
+ */
+
+/* ---------- Fonts (SIL Open Font License 1.1, see src/fonts/OFL-*.txt) ---------- */
+/* IBM Plex has the Reserved Font Name "Plex". Use only the official files of IBM for it, with no change. */
+@font-face {
+	font-family: 'Big Shoulders Display';
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/BigShouldersDisplay-Bold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Big Shoulders Display';
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/BigShouldersDisplay-ExtraBold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Big Shoulders Stencil Display';
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/BigShouldersStencilDisplay-ExtraBold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/IBMPlexSans-Regular.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/IBMPlexSans-SemiBold.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/IBMPlexMono-Regular.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'IBM Plex Mono';
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+	src: url('../fonts/IBMPlexMono-Medium.woff2') format('woff2');
+}
+
+/* ---------- Colours, dark theme ---------- */
+:root {
+	--sl-color-white: #ECE8DE;
+	--sl-color-gray-1: #ECE8DE;
+	--sl-color-gray-2: #C9C6BD;
+	--sl-color-gray-3: #9AA0A6;
+	--sl-color-gray-4: #5E646B;
+	--sl-color-gray-5: #343A40;
+	--sl-color-gray-6: #1B1E21;
+	--sl-color-black: #121416;
+
+	--sl-color-accent-low: #3A1A10;
+	--sl-color-accent: #FF5A2E;
+	--sl-color-accent-high: #FF7A55;
+
+	--sl-color-blue-low: var(--sl-color-gray-6);
+	--sl-color-blue: #86ABF7;
+	--sl-color-blue-high: #86ABF7;
+	--sl-color-orange-low: var(--sl-color-gray-6);
+	--sl-color-orange: #E0B44A;
+	--sl-color-orange-high: #E0B44A;
+	--sl-color-red-low: var(--sl-color-gray-6);
+	--sl-color-red: #FF5A2E;
+	--sl-color-red-high: #FF7A55;
+	--sl-color-purple-low: var(--sl-color-gray-6);
+	--sl-color-purple: #9AA0A6;
+	--sl-color-purple-high: #ECE8DE;
+	--sl-color-green-low: var(--sl-color-gray-6);
+	--sl-color-green: #9AA0A6;
+	--sl-color-green-high: #ECE8DE;
+
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-text-accent: var(--sl-color-accent-high);
+	--sl-color-text-invert: var(--sl-color-accent-low);
+	--sl-color-bg: var(--sl-color-black);
+	--sl-color-bg-nav: var(--sl-color-gray-6);
+	--sl-color-bg-sidebar: var(--sl-color-gray-6);
+	--sl-color-bg-inline-code: var(--sl-color-gray-6);
+	--sl-color-hairline-light: var(--sl-color-gray-5);
+	--sl-color-hairline: var(--sl-color-gray-5);
+	--sl-color-hairline-shade: var(--sl-color-gray-5);
+
+	--pc-ink: #ECE8DE;
+	--pc-paper: #121416;
+	--pc-sheet: #1B1E21;
+	--pc-steel: #9AA0A6;
+	--pc-rule: #343A40;
+	--pc-seal: #FF5A2E;
+	--pc-seal-text: #FF7A55;
+	--pc-link: #86ABF7;
+	/* The code colours are also in the code theme in astro.config.mjs. Change the two places together. */
+	--pc-code-bg: #0B0C0E;
+	--pc-code-ink: #ECE8DE;
+	--pc-code-dim: #9AA0A6;
+	--pc-code-key: #FF8A66;
+	--pc-code-str: #A9C4FA;
+}
+
+/* ---------- Colours, light theme ---------- */
+:root[data-theme='light'] {
+	--sl-color-white: #17191C;
+	--sl-color-gray-1: #17191C;
+	--sl-color-gray-2: #3A3F45;
+	--sl-color-gray-3: #5E646B;
+	--sl-color-gray-4: #8D9299;
+	--sl-color-gray-5: #D3CEC1;
+	--sl-color-gray-6: #FBFAF6;
+	--sl-color-gray-7: #F6F4EE;
+	--sl-color-black: #F1EEE6;
+
+	--sl-color-accent-low: #F6D9CF;
+	--sl-color-accent: #B5330F;
+	--sl-color-accent-high: #7A220A;
+
+	--sl-color-blue-low: var(--sl-color-gray-6);
+	--sl-color-blue: #1F4FA8;
+	--sl-color-blue-high: #1F4FA8;
+	--sl-color-orange-low: var(--sl-color-gray-6);
+	--sl-color-orange: #8A6508;
+	--sl-color-orange-high: #8A6508;
+	--sl-color-red-low: var(--sl-color-gray-6);
+	--sl-color-red: #E0421C;
+	--sl-color-red-high: #B5330F;
+	--sl-color-purple-low: var(--sl-color-gray-6);
+	--sl-color-purple: #5E646B;
+	--sl-color-purple-high: #17191C;
+	--sl-color-green-low: var(--sl-color-gray-6);
+	--sl-color-green: #5E646B;
+	--sl-color-green-high: #17191C;
+
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-text-accent: var(--sl-color-accent);
+	--sl-color-text-invert: var(--sl-color-black);
+	--sl-color-bg: var(--sl-color-black);
+	--sl-color-bg-nav: var(--sl-color-gray-7);
+	--sl-color-bg-sidebar: var(--sl-color-gray-6);
+	--sl-color-bg-inline-code: var(--sl-color-gray-6);
+	--sl-color-hairline-light: var(--sl-color-gray-5);
+	--sl-color-hairline: var(--sl-color-gray-5);
+	--sl-color-hairline-shade: var(--sl-color-gray-5);
+
+	--pc-ink: #17191C;
+	--pc-paper: #F1EEE6;
+	--pc-sheet: #FBFAF6;
+	--pc-steel: #5E646B;
+	--pc-rule: #D3CEC1;
+	--pc-seal: #E0421C;
+	--pc-seal-text: #B5330F;
+	--pc-link: #1F4FA8;
+	--pc-code-bg: #17191C;
+	--pc-code-ink: #ECE8DE;
+	--pc-code-dim: #9AA0A6;
+	--pc-code-key: #FF8A66;
+	--pc-code-str: #A9C4FA;
+}
+
+/* ---------- Type ---------- */
+:root {
+	--sl-font: 'IBM Plex Sans';
+	--sl-font-mono: 'IBM Plex Mono';
+	--pc-font-display: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', Impact, sans-serif;
+	--pc-font-stencil: 'Big Shoulders Stencil Display', 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+	--sl-line-height: 1.65;
+	--sl-line-height-headings: 1.05;
+}
+
+h1,
+h2,
+h3,
+.sl-markdown-content :is(h1, h2, h3):not(:where(.not-content *)),
+.sidebar-content .large,
+starlight-toc h2,
+mobile-starlight-toc .toggle {
+	font-family: var(--pc-font-display);
+	font-weight: 800;
+	letter-spacing: 0.01em;
+}
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	font-weight: 700;
+}
+
+/* Sidebar group labels and the heading of the table of contents: small capitals. */
+.sidebar-content .large,
+starlight-toc h2 {
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+}
+
+/* ---------- Frame ---------- */
+header.header {
+	border-bottom: 1.5px solid var(--pc-ink);
+}
+@media (min-width: 50rem) {
+	.sidebar-pane {
+		border-inline-end: 1.5px solid var(--pc-ink);
+	}
+}
+.site-title img {
+	height: 1.9rem;
+	width: auto;
+}
+
+/* The current sidebar item: a red stripe at the left, not a red block. */
+.sidebar-content a {
+	border-radius: 0;
+	border-inline-start: 3px solid transparent;
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+	color: var(--sl-color-white);
+	background-color: var(--sl-color-bg);
+	border-inline-start-color: var(--pc-seal);
+	box-shadow: inset 0 0 0 1.5px var(--pc-rule);
+}
+
+/* ---------- Square corners ---------- */
+.pagination-links a,
+.sl-link-button,
+.sl-badge,
+.card,
+.sl-link-card,
+.starlight-aside,
+site-search button[data-open-modal],
+site-search dialog,
+mobile-starlight-toc .toggle,
+starlight-menu-button button,
+starlight-theme-select select {
+	border-radius: 0;
+}
+.pagination-links a {
+	border: 1.5px solid var(--pc-ink);
+	box-shadow: none;
+}
+.pagination-links .link-title {
+	font-family: var(--__sl-font-mono);
+	font-size: var(--sl-text-base);
+	font-weight: 500;
+}
+
+/* ---------- Content ---------- */
+/* Links in the text use Layout Blue. Witness Red marks only a measured value and the current item. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--pc-link);
+	text-underline-offset: 3px;
+}
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+	border: 1px solid var(--pc-rule);
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+	border: 1.5px solid var(--pc-ink);
+	width: fit-content;
+	max-width: 100%;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+	font-family: var(--pc-font-display);
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-size: 0.9rem;
+	background: var(--pc-ink);
+	color: var(--pc-paper);
+	border-bottom: 0;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1.5px solid var(--pc-rule);
+}
+.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+	padding-inline-start: 0.75rem;
+}
+.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+	padding-inline-end: 0.75rem;
+}
+.sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+	border-bottom: 0;
+}
+.sl-markdown-content tbody tr:nth-child(even) td:not(:where(.not-content *)) {
+	background: var(--pc-sheet);
+}
+.sl-markdown-content th code {
+	color: var(--pc-ink);
+}
+
+/* Asides: a sheet with a wide stripe at the left. */
+.starlight-aside {
+	border: 1.5px solid var(--pc-ink);
+	border-inline-start: 7px solid var(--sl-color-asides-border);
+}
+.starlight-aside__title {
+	font-family: var(--pc-font-display);
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.starlight-aside__content a {
+	color: var(--pc-link);
+}
+
+/* ---------- Home page ---------- */
+/* The home page shows the page title as a large line in the hero (src/components/Home.astro).
+   The h1 of Starlight stays in the page for screen readers and for the "skip to content" link. */
+:root:has(.pc-home) .content-panel:has(h1#_top) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+:root:has(.pc-home) .content-panel {
+	border-top: 0;
+}
+
+/* The icon links in the header use the text colour. Witness Red is not a link colour. */
+.social-icons a,
+.social-icons a:hover {
+	color: var(--sl-color-white);
+}
