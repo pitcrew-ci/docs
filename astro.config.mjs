@@ -43,6 +43,8 @@ export default defineConfig({
             { label: "Seccomp no-sync", slug: "recipes/seccomp-no-sync" },
             { label: "Stable times and prepull", slug: "recipes/stable-mtime-prepull" },
             { label: "Native arm and cache mounts", slug: "recipes/native-arm-cache-mounts" },
+            { label: "Service containers in a step", slug: "recipes/service-containers-in-step" },
+            { label: "Node install", slug: "recipes/node-install" },
           ],
         },
         { label: "Safety", slug: "safety" },
