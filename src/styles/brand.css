@@ -109,6 +109,7 @@
 	--pc-seal: #FF5A2E;
 	--pc-seal-text: #FF7A55;
 	--pc-link: #86ABF7;
+	/* The code colours are also in the code theme in astro.config.mjs. Change the two places together. */
 	--pc-code-bg: #0B0C0E;
 	--pc-code-ink: #ECE8DE;
 	--pc-code-dim: #9AA0A6;

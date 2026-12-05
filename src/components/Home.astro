@@ -68,7 +68,7 @@ const install = [
               <span><code>pit</code> is one static binary. It installs and runs the tools.</span>
             </li>
             <li>
-              <Icon name="pit-box" />
+              <Icon name="results" />
               <span>It writes all results as OpenTelemetry (OTLP) data.</span>
             </li>
           </ul>
@@ -88,7 +88,7 @@ const install = [
               <span>GitHub Actions: <code>pitcrew-ci/action</code> installs <code>pit</code> and runs it in a workflow.</span>
             </li>
             <li>
-              <Icon name="recipes" />
+              <span class="no-icon" aria-hidden="true"></span>
               <span>Any CI system or shell: <code>pit</code> prints <code>export</code> lines. Use <code>eval</code> to set them in the shell.</span>
             </li>
           </ul>
@@ -327,6 +327,11 @@ const install = [
   }
   .part li span {
     min-width: 0;
+  }
+  /* The brand kit has no icon with this meaning. The space keeps the text in line. */
+  .part li .no-icon {
+    flex: none;
+    width: 1.3125rem;
   }
   .more {
     display: flex;

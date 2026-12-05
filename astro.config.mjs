@@ -5,6 +5,8 @@ import starlightLinksValidator from "starlight-links-validator";
 
 // The code theme of the brand. One dark theme serves the light and the dark
 // page theme. The ground comes from --pc-code-bg in src/styles/brand.css.
+// The hex values here are copies of the --pc-code-* values in that file.
+// scripts/check-contrast.mjs reads only brand.css. Change the two places together.
 const codeTheme = {
   name: "witness-mark",
   type: "dark",

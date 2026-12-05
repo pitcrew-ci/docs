@@ -21,13 +21,9 @@ eval "$(pit undercut --nosync skip)"
 
 With `--nosync`, `pit` downloads libnosync. On Linux, it sets `LD_PRELOAD`, `NOSYNC_MODE`, `NOSYNC_DIR` and `PIT_NOSYNC_LIB`. `PIT_NOSYNC_LIB` is the path of the library.
 
-The other options print their variables in the same way. For example, `--seccomp file` sets `PIT_SECCOMP_PROFILE` and `PIT_SECCOMP`. It needs this line:
+Outside GitHub Actions, `pit` uses the mode `count` in place of `skip`, unless you give `--allow-persistent` or `--ephemeral`. See [Persistent runners](#persistent-runners) below.
 
-```sh
-eval "$(pit undercut --seccomp file)"
-```
-
-See [pit undercut](/commands/undercut/) for all options. Read [Safety](/safety/) before you use the profile `fast`.
+See [pit undercut](/commands/undercut/) for all options. Read [Safety](/safety/) before you use `pit undercut`.
 
 ## Persistent runners
 
@@ -49,6 +45,21 @@ You have two options to change this:
 ```sh
 eval "$(pit undercut --nosync skip --ephemeral)"
 ```
+
+### The seccomp profile
+
+`--seccomp file` is for Linux only. It sets `PIT_SECCOMP_PROFILE` and `PIT_SECCOMP`. It has two conditions:
+
+- It needs `--nosync skip`.
+- On a persistent runner, it needs `--allow-persistent` or `--ephemeral`. Without one of them, the two variables are empty.
+
+Use this line to set the variables in your shell, on a runner that ends with the job:
+
+```sh
+eval "$(pit undercut --nosync skip --seccomp file --ephemeral)"
+```
+
+Run this line before the command that uses the variables. See [Seccomp no-sync](/recipes/seccomp-no-sync/) and [Safety](/safety/).
 
 ## Revert the changes
 
