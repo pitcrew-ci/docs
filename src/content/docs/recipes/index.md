@@ -23,3 +23,5 @@ Each number comes from a run in the public [bench repository](https://github.com
 | [Seccomp no-sync filter](/recipes/seccomp-no-sync/) | 47412630087 |
 | [Stable file times and image prepull](/recipes/stable-mtime-prepull/) | 47377255656 |
 | [Native arm runners and BuildKit cache mounts](/recipes/native-arm-cache-mounts/) | 47317208702 |
+| [Start service containers in a step](/recipes/service-containers-in-step/) | 47446446819 |
+| [Node install and node_modules cache](/recipes/node-install/) | 47441940519 |
