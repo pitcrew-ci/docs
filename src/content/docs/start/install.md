@@ -18,7 +18,7 @@ The version has no `v`. Linux and macOS (pit v0.3.0 and later) are supported. Th
 
 - Go: `go install github.com/pitcrew-ci/pit/cmd/pit@latest`
 - Container image: `ghcr.io/pitcrew-ci/pit:<version>` and `:latest`. It supports linux/amd64 and linux/arm64.
-- Homebrew: later.
+- Homebrew (macOS and Linux): `brew install --cask pitcrew-ci/tap/pit`
 
 Use the image on other CI systems and on your laptop. It runs read and analysis commands only. Host tuning does not use the image.
 

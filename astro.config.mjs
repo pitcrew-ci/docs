@@ -3,13 +3,79 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightLinksValidator from "starlight-links-validator";
 
+// The code theme of the brand. One dark theme serves the light and the dark
+// page theme. The ground comes from --pc-code-bg in src/styles/brand.css.
+const codeTheme = {
+  name: "witness-mark",
+  type: "dark",
+  colors: {
+    "editor.background": "#17191C",
+    "editor.foreground": "#ECE8DE",
+  },
+  tokenColors: [
+    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#9AA0A6" } },
+    {
+      scope: [
+        "keyword",
+        "storage",
+        "entity.name.tag",
+        "entity.name.function",
+        "support.function",
+        "support.type.property-name",
+        "variable.other.env",
+      ],
+      settings: { foreground: "#FF8A66" },
+    },
+    {
+      scope: ["string", "constant", "markup.inline.raw", "markup.raw"],
+      settings: { foreground: "#A9C4FA" },
+    },
+  ],
+};
+
 export default defineConfig({
   site: "https://pitcrew-ci.dev",
   integrations: [
     starlight({
       title: "PitCrew",
-      description: "PitCrew is a CI speed toolkit. v0.1, not released yet.",
+      description:
+        "PitCrew makes CI jobs faster and measures the result. pit v0.4.4 works in any CI system and in a shell.",
       favicon: "/favicon.svg",
+      logo: {
+        light: "./src/assets/logo-small.svg",
+        dark: "./src/assets/logo-small-dark.svg",
+        replacesTitle: true,
+      },
+      customCss: ["./src/styles/brand.css"],
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: "https://pitcrew-ci.dev/og.png" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+      ],
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/pitcrew-ci" }],
+      expressiveCode: {
+        themes: [codeTheme],
+        useStarlightUiThemeColors: false,
+        styleOverrides: {
+          borderRadius: "0",
+          borderWidth: "1.5px",
+          borderColor: "var(--pc-ink)",
+          codeBackground: "var(--pc-code-bg)",
+          codeFontFamily: "var(--__sl-font-mono)",
+          uiFontFamily: "var(--__sl-font-mono)",
+          frames: {
+            shadowColor: "transparent",
+            editorTabBarBackground: "var(--pc-code-bg)",
+            editorActiveTabBackground: "var(--pc-code-bg)",
+            editorActiveTabIndicatorTopColor: "transparent",
+            editorActiveTabIndicatorBottomColor: "#5E646B",
+            editorTabBarBorderBottomColor: "#343A40",
+            terminalBackground: "var(--pc-code-bg)",
+            terminalTitlebarBackground: "var(--pc-code-bg)",
+            terminalTitlebarBorderBottomColor: "#343A40",
+          },
+        },
+      },
       plugins: [starlightLinksValidator()],
       sidebar: [
         {
@@ -17,6 +83,7 @@ export default defineConfig({
           items: [
             { label: "Install", slug: "start/install" },
             { label: "GitHub Action", slug: "start/action" },
+            { label: "Other CI systems", slug: "start/other-ci" },
             { label: "macOS", slug: "start/macos" },
           ],
         },
