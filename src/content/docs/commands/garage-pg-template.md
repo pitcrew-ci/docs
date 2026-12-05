@@ -52,7 +52,7 @@ When the server refuses the strategy, `pit` retries one time without the clause,
 
 The numbers come from one run of the integration test on one host. They are not a general result.
 
-- Host: p1, Btrfs, Docker; not a GitHub runner. PostgreSQL in a Docker container (`postgres:17` and `postgres:18`), data directory in a Docker volume. The test passed `--reflink yes` for `clone`, because `pit` cannot see the file system of a container. The file system of the volume itself was not read (the check was denied), so Btrfs is an assumption from the Docker data root.
+- Host: a self-hosted Linux machine with Btrfs and Docker; not a GitHub runner. PostgreSQL in a Docker container (`postgres:17` and `postgres:18`), data directory in a Docker volume. The test passed `--reflink yes` for `clone`, because `pit` cannot see the file system of a container. The file system of the volume itself was not read (the check was denied), so Btrfs is an assumption from the Docker data root.
 - Template: 50 tables with a primary key and an index. 30 clones for each strategy. Each time includes the connection. The numbers are p50 and p95 in milliseconds.
 - Migration: a new database and the 50 tables, made by SQL statements from a Go process. A real migration tool is slower.
 

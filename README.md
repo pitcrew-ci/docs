@@ -23,9 +23,8 @@ The site uses the PitCrew brand "Witness Mark". The source of the logo, the pale
 [brand kit](https://github.com/pitcrew-ci/.github/tree/main/brand). This repository holds copies.
 
 - `src/styles/brand.css` has the colours, the fonts and the Starlight rules.
-- `src/fonts/` has the fonts as WOFF2 subsets, with the licence texts (SIL Open Font License 1.1). The site makes no request to a font service.
+- `src/fonts/` has the WOFF2 font files, with the licence texts (SIL Open Font License 1.1). The IBM Plex files are the official files of IBM, with no change. The Big Shoulders files are subsets. The site makes no request to a font service.
 - `node scripts/check-contrast.mjs` checks the WCAG AA contrast of the colour pairs in `brand.css`.
-- `node scripts/check-overflow.mjs` checks that no page is wider than the window. It needs `npm run preview` and the package `playwright-core`.
 
 ## Deploy
 

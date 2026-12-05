@@ -5,7 +5,7 @@ description: How to use pit in a CI system that is not GitHub Actions, and in a 
 
 `pit` is one static binary. It works in any CI system and in a shell. The GitHub Action is one integration. This page shows how to use `pit` without the action.
 
-The facts on this page come from the [README of pit](https://github.com/pitcrew-ci/pit#readme).
+The facts on this page come from the [README of pit](https://github.com/pitcrew-ci/pit#readme). The options are those of pit v0.4.4.
 
 ## Install pit
 
@@ -21,7 +21,7 @@ eval "$(pit undercut --nosync skip)"
 
 With `--nosync`, `pit` downloads libnosync. On Linux, it sets `LD_PRELOAD`, `NOSYNC_MODE`, `NOSYNC_DIR` and `PIT_NOSYNC_LIB`. `PIT_NOSYNC_LIB` is the path of the library.
 
-The other options print their variables in the same way. For example, `--seccomp file` needs this line:
+The other options print their variables in the same way. For example, `--seccomp file` sets `PIT_SECCOMP_PROFILE` and `PIT_SECCOMP`. It needs this line:
 
 ```sh
 eval "$(pit undercut --seccomp file)"
@@ -44,7 +44,7 @@ On a persistent runner and without `--allow-persistent`, `pit` does this:
 You have two options to change this:
 
 - `--allow-persistent` allows host changes on a persistent runner.
-- `--ephemeral` or `PIT_RUNNER_EPHEMERAL=1` is for a runner that ends with the job, for example an ARC pod. Use it in place of `--allow-persistent`.
+- `--ephemeral` or `PIT_RUNNER_EPHEMERAL=1` is for a runner that ends with the job, for example an ARC pod. Use it in place of `--allow-persistent`. It has the same effect.
 
 ```sh
 eval "$(pit undercut --nosync skip --ephemeral)"
