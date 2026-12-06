@@ -45,12 +45,12 @@ permissions:
   security-events: write
 
 steps:
-  - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
       persist-credentials: false
   - name: Lint the workflow files
     run: pit stewards lint . --sarif pit.sarif --fail-on never --no-record
-  - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+  - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
     with:
       sarif_file: pit.sarif
 ```
@@ -91,7 +91,7 @@ A privileged container gives the job root access to the runner. Remove the optio
 # Bad
 services:
   docker:
-    image: docker:27-dind
+    image: docker:29-dind
     options: --privileged
 ```
 
@@ -163,7 +163,7 @@ These triggers run with secrets and a write token. The trigger `issue_comment` r
 # Bad
 on: pull_request_target
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
     with:
       ref: ${{ github.event.pull_request.head.sha }}
 ```
@@ -172,7 +172,7 @@ steps:
 # Good
 on: pull_request
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
 ```
 
 ### pit005

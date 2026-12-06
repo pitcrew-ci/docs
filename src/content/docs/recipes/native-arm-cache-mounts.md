@@ -16,18 +16,18 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
-            runner: ubuntu-24.04
+            runner: ubuntu-26.04
           - platform: linux/arm64
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-26.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: >-
           docker buildx build --platform ${{ matrix.platform }}
           --output type=image,name=REGISTRY/IMAGE,push-by-digest=true,name-canonical=true,push=true .
   merge:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - run: docker buildx imagetools create -t REGISTRY/IMAGE:TAG REGISTRY/IMAGE@DIGEST_AMD64 REGISTRY/IMAGE@DIGEST_ARM64
 ```

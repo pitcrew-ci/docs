@@ -51,7 +51,7 @@ Experiment folder: [seccomp-exec](https://github.com/pitcrew-ci/bench/tree/main/
 
 - Only a container that a later step starts gets the profile. The `services:` and `container:` keys of a workflow start before the first step. No step can write the profile file first.
 - A `docker run` inside a wrapped host command gives a container with no filter. Use the profile file for the container.
-- In the mode `no_new_privs`, `sudo` fails. It prints `The "no new privileges" flag is set, which prevents sudo from running as root.` The bench measured this in run 47412630087. To keep `sudo`, start pit as root: `sudo -E pit undercut exec --seccomp -- COMMAND`.
+- In the mode `no_new_privs`, `sudo` fails. It prints `The "no new privileges" flag is set, which prevents sudo from running as root.` The bench measured this in run 47412630087. To keep `sudo`, start pit as root: `sudo --preserve-env=PIT_DIR,PIT_NOSYNC_LIB,PIT_SECCOMP,PIT_SECCOMP_PROFILE,NOSYNC_MODE,NOSYNC_DIR,NOSYNC_INHERIT,LD_PRELOAD pit undercut exec --seccomp -- COMMAND`. Do not use `sudo -E`: sudo-rs on `ubuntu-26.04` ignores it.
 - The 2,000 `fsync` calls of the test are more than a real suite makes. The gain on a real suite is not measured here.
 - The profile does not stop writes that are synchronous by other means. Examples are `O_SYNC`, `O_DSYNC` and `O_DIRECT`.
 - The `pit garage` presets already remove the sync cost. On top of a preset, the profile changed the time by -1 % to +3 % in bench run 47308322077.

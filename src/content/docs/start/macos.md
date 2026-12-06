@@ -150,9 +150,9 @@ A workflow step:
 ```yaml
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pitcrew-ci/action@v0
         with:
           undercut: fast

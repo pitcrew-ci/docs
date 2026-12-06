@@ -13,9 +13,9 @@ A new checkout gives each file a new modification time. `go test` then runs each
 
 ```yaml
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - uses: pitcrew-ci/action@v0
-  - uses: actions/cache@v4
+  - uses: actions/cache@v6
     with:
       path: ~/.cache/go-build
       key: gocache-${{ runner.os }}-${{ hashFiles('go.sum') }}
