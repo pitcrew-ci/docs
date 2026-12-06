@@ -69,20 +69,20 @@ A `services:` entry in a GitHub workflow has `image`, `env`, `ports`, `volumes`,
 The `services` format prints `image`, `command`, `env`, `ports` and `options`. The `command` key holds the server flags of the preset. The `options` string holds a sized `--tmpfs`, a health check and the label `pit.garage=NAME`. With the `command` key, the service needs no further step.
 
 ```
-pit garage preset postgres --version 17 --format services --tmpfs-size 1g
+pit garage preset postgres --version 19 --format services --tmpfs-size 1g
 ```
 
 ```yaml
 services:
   postgres:
-    image: postgres:17
+    image: postgres:19
     command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=512MB -c checkpoint_timeout=30min
     env:
       POSTGRES_INITDB_ARGS: --no-sync
       POSTGRES_PASSWORD: postgres
     ports:
       - "5432:5432"
-    options: --tmpfs /var/lib/postgresql/data:rw,size=1g --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30 --label pit.garage=postgres
+    options: --tmpfs /var/lib/postgresql:rw,size=1g --health-cmd "pg_isready -U postgres -h 127.0.0.1" --health-interval 2s --health-timeout 5s --health-retries 30 --health-start-period 60s --health-start-interval 200ms --label pit.garage=postgres
 ```
 
 The command prints the comment lines before the `services:` line. They are not shown here.
@@ -111,16 +111,16 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: postgres:19
         command: -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=512MB -c checkpoint_timeout=30min
         env:
           POSTGRES_INITDB_ARGS: --no-sync
           POSTGRES_PASSWORD: postgres
         ports:
           - "5432:5432"
-        options: --tmpfs /var/lib/postgresql/data:rw,size=1g --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30 --label pit.garage=postgres
+        options: --tmpfs /var/lib/postgresql:rw,size=1g --health-cmd "pg_isready -U postgres -h 127.0.0.1" --health-interval 2s --health-timeout 5s --health-retries 30 --health-start-period 60s --health-start-interval 200ms --label pit.garage=postgres
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pitcrew-ci/action@v0
       - run: go test ./...
 ```

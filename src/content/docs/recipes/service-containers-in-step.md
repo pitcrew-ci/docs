@@ -11,16 +11,16 @@ The bench used these steps for the variant `step-garage`. The `prepull` input of
 
 ```yaml
 steps:
-  - uses: pitcrew-ci/action@v0.4.1
+  - uses: pitcrew-ci/action@v0
     with:
-      prepull: postgres:17
+      prepull: postgres:19
       strict: 'true'
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - name: install
     run: pip install -r requirements.txt
   - name: start the database
     run: |
-      args=$(pit garage preset postgres --version 17 --format docker-args --health)
+      args=$(pit garage preset postgres --version 19 --format docker-args --health)
       eval "docker run -d --name db -p 5432:5432 $args"
       until [ "$(docker inspect -f '{{.State.Health.Status}}' db)" = healthy ]; do
         sleep 0.1
