@@ -1,5 +1,5 @@
 ---
-title: Campaign 2026-12-pit-0.3.1
+title: Campaign 2026-12-pit-0.4.4-u26
 description: What the numbers of the bench pages are based on, and what is not measured.
 ---
 
@@ -7,17 +7,19 @@ This page describes the data of the pages in this section. It is not generated. 
 
 ## Campaign
 
-- Campaign: `2026-12-pit-0.3.1`.
-- pit version: 0.3.1.
-- Action version: `v0.3.1`.
-- Linux runner label: `ubuntu-24.04`.
-- Total: 992 artifacts and 8004 samples.
+- Latest campaign: `2026-12-pit-0.4.4-u26`.
+- pit version: 0.4.4.
+- Linux runner label: `ubuntu-26.04`.
+
+Some rows come from the older campaign `2026-12-pit-0.3.1`. The macOS rows are an example. The u26 campaign has no macOS data. Each row has its own label. The label names the campaign of the row. Read the label before you compare two rows.
+
+The campaign `2026-12-pit-0.3.1` used pit 0.3.1, action version `v0.3.1`, and runner label `ubuntu-24.04`. It has 992 artifacts and 8004 samples.
 
 All samples come from GitHub-hosted runners. A result from a GitHub-hosted runner does not transfer to other platforms.
 
 ## Workflow runs
 
-The campaign has 6 workflow runs in the public [bench repository](https://github.com/pitcrew-ci/bench). Each number in this section comes from one of these runs.
+The campaign `2026-12-pit-0.3.1` has 6 workflow runs in the public [bench repository](https://github.com/pitcrew-ci/bench). Each number in this section comes from one of these runs.
 
 | Window | Run id | Attempt | Conclusion |
 | --- | --- | --- | --- |
@@ -32,7 +34,7 @@ When a job ran more than once, the bench keeps the newest artifact of each name.
 
 ## Skipped job
 
-The bench skipped one job: `d-tc-java-2` of window w2, in run [47321888541](https://github.com/pitcrew-ci/bench/actions/runs/47321888541). The job has no data file. In this job, Maven could not resolve a plugin from Maven Central. The Maven log has this line:
+In the campaign `2026-12-pit-0.3.1`, the bench skipped one job: `d-tc-java-2` of window w2, in run [47321888541](https://github.com/pitcrew-ci/bench/actions/runs/47321888541). The job has no data file. In this job, Maven could not resolve a plugin from Maven Central. The Maven log has this line:
 
 ```text
 [ERROR] No plugin found for prefix 'dependency' in the current project and in the plugin groups [org.apache.maven.plugins, org.codehaus.mojo]
