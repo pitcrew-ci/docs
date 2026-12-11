@@ -10,14 +10,31 @@ This page describes the data of the pages in this section. It is not generated. 
 - Latest campaign: `2026-12-pit-0.4.4-u26`.
 - pit version: 0.4.4.
 - Linux runner label: `ubuntu-26.04`.
+- Action version: `v0.4.5`.
+- bench commit: `b31902a4fe9d9a9e4b3f0b93a1d5fc7f1f96fbce`.
+- Manifest generated at: 2026-12-07T06:49:49Z.
 
 Some rows come from the older campaign `2026-12-pit-0.3.1`. The macOS rows are an example. The u26 campaign has no macOS data. Each row has its own label. The label names the campaign of the row. Read the label before you compare two rows.
 
 The campaign `2026-12-pit-0.3.1` used pit 0.3.1, action version `v0.3.1`, and runner label `ubuntu-24.04`. It has 992 artifacts and 8004 samples.
 
+The campaign `2026-12-pit-0.4.4-u26` used pit 0.4.4, action version `v0.4.5`, and runner label `ubuntu-26.04`. It has 812 artifacts and 5979 samples.
+
 All samples come from GitHub-hosted runners. A result from a GitHub-hosted runner does not transfer to other platforms.
 
 ## Workflow runs
+
+### Campaign 2026-12-pit-0.4.4-u26
+
+The campaign `2026-12-pit-0.4.4-u26` has 3 workflow runs in the public [bench repository](https://github.com/pitcrew-ci/bench). Each run has 271 bench artifacts, 271 unique names, and 271 downloaded artifacts. No artifact is superseded.
+
+| Window | Run id | Attempt | Conclusion |
+| --- | --- | --- | --- |
+| w1 | [47664962304](https://github.com/pitcrew-ci/bench/actions/runs/47664962304) | 1 | failure |
+| w2 | [47692627943](https://github.com/pitcrew-ci/bench/actions/runs/47692627943) | 1 | success |
+| w3 | [47702159935](https://github.com/pitcrew-ci/bench/actions/runs/47702159935) | 1 | success |
+
+### Campaign 2026-12-pit-0.3.1
 
 The campaign `2026-12-pit-0.3.1` has 6 workflow runs in the public [bench repository](https://github.com/pitcrew-ci/bench). Each number in this section comes from one of these runs.
 
@@ -32,7 +49,13 @@ The campaign `2026-12-pit-0.3.1` has 6 workflow runs in the public [bench reposi
 
 When a job ran more than once, the bench keeps the newest artifact of each name. The bench drops the older artifacts.
 
-## Skipped job
+## Skipped jobs
+
+### Campaign 2026-12-pit-0.4.4-u26
+
+In the campaign `2026-12-pit-0.4.4-u26`, the bench skipped one job: `d-tc-java-4` of window w1, in run [47664962304](https://github.com/pitcrew-ci/bench/actions/runs/47664962304). The manifest gives this reason: "no job.json". The cause is not measured.
+
+### Campaign 2026-12-pit-0.3.1
 
 In the campaign `2026-12-pit-0.3.1`, the bench skipped one job: `d-tc-java-2` of window w2, in run [47321888541](https://github.com/pitcrew-ci/bench/actions/runs/47321888541). The job has no data file. In this job, Maven could not resolve a plugin from Maven Central. The Maven log has this line:
 
