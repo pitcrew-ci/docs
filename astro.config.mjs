@@ -122,8 +122,9 @@ export default defineConfig({
           label: "Benchmarks",
           items: [
             { label: "Overview", slug: "benchmarks" },
-            { label: "Campaign 2026-12-pit-0.3.1", slug: "benchmarks/campaign" },
+            { label: "Campaign 2026-12-pit-0.4.4-u26", slug: "benchmarks/campaign" },
             { label: "Method", slug: "benchmarks/method" },
+            { label: "Side by side", slug: "benchmarks/side-by-side" },
             { label: "Services", slug: "benchmarks/services" },
             { label: "Docker", slug: "benchmarks/docker" },
             { label: "Toolchains", slug: "benchmarks/toolchains" },
