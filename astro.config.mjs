@@ -131,6 +131,7 @@ export default defineConfig({
             { label: "Real-world", slug: "benchmarks/real-world" },
             { label: "Limits", slug: "benchmarks/limits" },
             { label: "Runners", slug: "benchmarks/runners" },
+            { label: "Runner index", slug: "benchmarks/runner-index" },
             { label: "macOS runners", slug: "benchmarks/macos" },
           ],
         },
