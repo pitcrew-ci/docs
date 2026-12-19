@@ -41,7 +41,7 @@ export default defineConfig({
     starlight({
       title: "PitCrew",
       description:
-        "PitCrew makes CI jobs faster and measures the result. pit v0.4.4 works in any CI system and in a shell.",
+        "PitCrew makes CI jobs faster and measures the result. pit v0.4.5 works in any CI system and in a shell.",
       favicon: "/favicon.svg",
       logo: {
         light: "./src/assets/logo-small.svg",
