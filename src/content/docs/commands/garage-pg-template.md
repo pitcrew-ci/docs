@@ -5,6 +5,8 @@ description: A migrated PostgreSQL template database and a fast clone for each t
 
 `pit garage pg-template` makes one migrated PostgreSQL template database. It gives each test file or test worker a clone of it.
 
+For a measured pytest example, see the recipe [One template database for pytest workers](/recipes/pg-template/).
+
 :::caution
 For CI only. The `url` and `env` outputs hold the database password. Keep them out of the job log.
 :::
