@@ -25,3 +25,6 @@ Each number comes from a run in the public [bench repository](https://github.com
 | [Native arm runners and BuildKit cache mounts](/recipes/native-arm-cache-mounts/) | 47317208702 |
 | [Start service containers in a step](/recipes/service-containers-in-step/) | 47446446819 |
 | [Node install and node_modules cache](/recipes/node-install/) | 47441940519 |
+| [One template database for pytest workers](/recipes/pg-template/) | 10 runs, see the page |
+| [Type check with TypeScript 7](/recipes/typescript-7-tsc/) | 10 runs, see the page |
+| [Jest workers on a 4 vCPU runner](/recipes/jest-max-workers/) | 10 runs, see the page |
