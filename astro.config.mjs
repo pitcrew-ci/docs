@@ -117,6 +117,7 @@ export default defineConfig({
             { label: "Template database for pytest", slug: "recipes/pg-template" },
             { label: "TypeScript 7 type check", slug: "recipes/typescript-7-tsc" },
             { label: "Jest workers", slug: "recipes/jest-max-workers" },
+            { label: "Redis or Valkey with AOF", slug: "recipes/redis-aof" },
           ],
         },
         { label: "Safety", slug: "safety" },
