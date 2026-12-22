@@ -28,3 +28,4 @@ Each number comes from a run in the public [bench repository](https://github.com
 | [One template database for pytest workers](/recipes/pg-template/) | 10 runs, see the page |
 | [Type check with TypeScript 7](/recipes/typescript-7-tsc/) | 10 runs, see the page |
 | [Jest workers on a 4 vCPU runner](/recipes/jest-max-workers/) | 10 runs, see the page |
+| [Redis or Valkey with AOF](/recipes/redis-aof/) | 6 runs, see the page |
