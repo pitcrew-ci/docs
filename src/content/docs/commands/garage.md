@@ -158,7 +158,7 @@ Redis and Valkey: `CONFIG SET save ""` and `CONFIG SET appendonly no`.
 Exit codes: 0 when no setting fails, 1 when a setting or a docker command fails, 2 for a usage error (an unknown service, or no container found). With `--strict`, a skipped setting gives exit 1. `apply` records each setting as a `pitcrew.garage.apply` event. The job summary shows them in a "Garage" table.
 
 :::note
-Tested: PostgreSQL 17 (reload, restart and `SHOW` of the values), PostgreSQL 18 with a tmpfs (reload, and the refused restart), and PostgreSQL 17 started with the same flags as the `command` key (`docker run`, then `SHOW`). No workflow ran on GitHub, so the `ports`, `options`, health check, label and `command` text are not proven there. The MySQL, MariaDB, Redis and Valkey paths have unit tests with a fake docker only. They did not run against a real server.
+Tested: PostgreSQL 17 (reload, restart and `SHOW` of the values), PostgreSQL 18 with a tmpfs (reload, and the refused restart), and PostgreSQL 17 started with the same flags as the `command` key (`docker run`, then `SHOW`). The [bench](/benchmarks/services/) runs `pit garage apply` in GitHub Actions on service containers of PostgreSQL 19, MySQL 9.7, MariaDB 12, Redis 8 and Valkey 9. The bench takes its `services:` entries from `pit garage preset` with `--no-command`, so the `command` text is not proven on GitHub.
 :::
 
 ## Reported speedups
