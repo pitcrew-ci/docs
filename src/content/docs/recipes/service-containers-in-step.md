@@ -3,7 +3,44 @@ title: Start service containers in a step
 description: Start a database with docker run in a step, with the pit garage preset, instead of a services entry.
 ---
 
-## What to add
+## PostgreSQL: use the start input
+
+For PostgreSQL, the action has an input that replaces the script below. It needs action v0.4.7 and pit 0.4.6, or later.
+
+```yaml
+steps:
+  - uses: pitcrew-ci/action@v0
+    with:
+      start: postgres:19
+  - uses: actions/checkout@v7
+  - run: pip install -r requirements.txt
+  - run: pit garage start --wait
+  - run: pytest
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+```
+
+- The image pull and the server start run in the background during the next steps. Make the action the first step.
+- The step `pit garage start --wait` is necessary. It waits until the database is healthy. It fails the job when the database does not start.
+- To set the user, the password or the port, run `pit garage start` in a step. See [pit garage](/commands/garage/#start-in-the-background).
+
+### Why there is no start input for MySQL
+
+We measured a prototype of the input before we built it. For MySQL, it gave no clear gain over the script below on x64, and it was slower on arm. Use the script below for MySQL. It makes the job 45 % to 53 % shorter than a default `services:` entry in the same run.
+
+The table shows the job time with a background start minus the job time with the script below: the median difference of the two jobs of each round, and a 95 % interval. A negative value means that the background start is faster. Runner labels: `ubuntu-26.04` and `ubuntu-26.04-arm`, n = 12 for each variant.
+
+| Database | x64 | arm | Bench run |
+| --- | --- | --- | --- |
+| MySQL 9.7 (prototype) | -1.5 s [-3.7, 0.2] | +1.6 s [0.3, 3.5] | 51311157344 |
+| PostgreSQL 19 (prototype) | -3.3 s [-7.0, 1.1] | -5.5 s [-10.6, -2.5] | 51311157344 |
+| PostgreSQL 19 (`pit garage start`) | -2.6 s [-6.1, 4.1] | -2.5 s [-3.4, -1.2] | 53166880408 |
+
+For PostgreSQL, the gain over the script is clear on arm and not proven on x64. Against a default `services:` entry, `pit garage start` made the median job 45 % (x64) and 48 % (arm) shorter.
+
+With MySQL, the job still waited about 10 s after the install step, as long as the script needs to start the server. The bench did not show the cause.
+
+## Other databases: start with a script
 
 The runner starts a `services:` entry before the first step. Nothing else in the job can run in that time. Start the database in a step instead. Then the image pull and the install step run at the same time.
 
