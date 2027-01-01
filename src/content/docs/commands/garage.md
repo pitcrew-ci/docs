@@ -161,6 +161,25 @@ Exit codes: 0 when no setting fails, 1 when a setting or a docker command fails,
 Tested: PostgreSQL 17 (reload, restart and `SHOW` of the values), PostgreSQL 18 with a tmpfs (reload, and the refused restart), and PostgreSQL 17 started with the same flags as the `command` key (`docker run`, then `SHOW`). The [bench](/benchmarks/services/) runs `pit garage apply` in GitHub Actions on service containers of PostgreSQL 19, MySQL 9.7, MariaDB 12, Redis 8 and Valkey 9. The bench takes its `services:` entries from `pit garage preset` with `--no-command`, so the `command` text is not proven on GitHub.
 :::
 
+## Start in the background
+
+`pit garage start` starts a PostgreSQL container with the preset in a separate process and returns at once. It needs pit 0.4.6 or later.
+
+```bash
+pit garage start postgres:19   # first step: returns at once
+pip install -r requirements.txt
+pit garage start --wait        # before the tests
+pytest
+```
+
+- `--wait` waits until the database is healthy, at most `--timeout` (default 5 minutes). When the database does not start, it exits with 1 and prints the reason and the last log lines.
+- `--db-user`, `--password` and `--host-port` change the defaults (`postgres`, `postgres`, 5432). A second database needs `--name` and `--host-port`.
+- The image can have a digest: `postgres:19@sha256:...`.
+- `--stop` removes the containers that `pit garage start` started. Use it at the end of a job on a self-hosted runner.
+- The command supports `postgres` only. The recipe [Start service containers in a step](/recipes/service-containers-in-step/) shows the script for other databases and the MySQL measurement.
+
+In GitHub Actions, the input `start` of the action runs the first command.
+
 ## Reported speedups
 
 Third-party case studies, collected in our research notes, report that data store settings like these make disk-bound database test suites 6x to 59x faster. We have no public link for these case studies yet. PitCrew did not measure this. These numbers are not PitCrew results.
