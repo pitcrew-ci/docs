@@ -22,7 +22,7 @@ The version has no `v`. Linux and macOS (pit v0.3.0 and later) are supported. Th
 
 Use the image on other CI systems and on your laptop. It runs read and analysis commands only. Host tuning does not use the image.
 
-A release of pit v0.4.4 has archives for Linux, macOS and Windows. Each system has an archive for amd64 and for arm64.
+Each release has archives for Linux, macOS and Windows. Each system has an archive for amd64 and for arm64.
 
 `pit` runs in any CI system and in a shell. In GitHub Actions, `pit` writes its variables to `GITHUB_ENV`. Elsewhere, `pit` prints `export` lines for the shell. See [Other CI systems](/start/other-ci/).
 

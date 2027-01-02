@@ -109,7 +109,7 @@ For a `pull_request` or `pull_request_target` event from a fork, `fast` becomes 
 
 Each result is one log record named `pitcrew.undercut.action`. The attributes are `pitcrew.undercut.action` (`nosync`, `tmpfs`, `hygiene`, `static_check`, `fork_guard`, and on macOS `ramdisk`, `inject_check`, `exec`), `pitcrew.undercut.result` (`applied`, `skipped`, `failed`), `pitcrew.undercut.reason` and `pitcrew.undercut.profile`. See [Results](/results/).
 
-## Later, not in v0.1
+## Not supported
 
 - `vm.dirty_*` and THP `madvise` tuning
 - Docker `log-driver local`

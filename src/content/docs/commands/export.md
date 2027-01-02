@@ -33,7 +33,7 @@ pit export --endpoint [URL] [--protocol http/protobuf|http/json]
 - `--format` writes a file. Without `--out`, it writes to stdout.
 - `--endpoint URL` posts each batch to an OTLP endpoint. `--endpoint` with no URL reads `OTEL_EXPORTER_OTLP_ENDPOINT` from the environment. If no endpoint is set, `pit` exits with 1.
 
-`pit` posts to `<URL>/v1/logs`, `<URL>/v1/metrics` and `<URL>/v1/traces`. gRPC is not in v0.1. An export error exits with 1.
+`pit` posts to `<URL>/v1/logs`, `<URL>/v1/metrics` and `<URL>/v1/traces`. `pit` does not support gRPC. An export error exits with 1.
 
 ## Environment
 

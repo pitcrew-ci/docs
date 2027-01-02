@@ -22,7 +22,7 @@ The skip can lose data after a crash or a power cut. Use it only on throwaway CI
 
 The skip does not catch static binaries, setuid programs, io_uring, or a glibc and musl mismatch. A glibc library in a musl process stops that process with exit code 127. For jobs that run dynamic musl programs on a glibc runner, set `nosync: off`. See [pit undercut](/commands/undercut/).
 
-Kernel-level controls catch all binaries. Examples are tmpfs, OverlayFS `volatile`, ext4 without a journal and `vm.dirty_*` tuning. They need root. Only tmpfs is in v0.1.
+Kernel-level controls catch all binaries. Examples are tmpfs, OverlayFS `volatile`, ext4 without a journal and `vm.dirty_*` tuning. They need root. From these examples, pit uses only tmpfs.
 
 ## macOS and persistent machines
 
@@ -52,4 +52,4 @@ This site has no analytics.
 - Report p50 and p95.
 - Compare the cost for each completed job.
 
-PitCrew has not published measurements yet.
+The measurements are in [Benchmarks](/benchmarks/). The method is in [Method](/benchmarks/method/).

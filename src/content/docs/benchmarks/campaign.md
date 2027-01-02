@@ -7,7 +7,9 @@ This page describes the data of the pages in this section. It is not generated. 
 
 ## Campaign
 
-- Latest campaign: `2026-12-pit-0.4.4-u26`.
+The newest campaign is `2026-12-aof`. It measured only Redis and Valkey with AOF. The newest campaign with all suites is `2026-12-pit-0.4.4-u26`. These are its facts:
+
+- Campaign: `2026-12-pit-0.4.4-u26`.
 - pit version: 0.4.4.
 - Linux runner label: `ubuntu-26.04`.
 - Action version: `v0.4.5`.
