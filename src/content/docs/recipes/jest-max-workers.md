@@ -1,6 +1,7 @@
 ---
 title: Jest workers on a 4 vCPU runner
 description: Set --maxWorkers=4 and --workerIdleMemoryLimit=1GB for Jest.
+lastUpdated: 2026-12-19
 ---
 
 ## What to add

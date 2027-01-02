@@ -1,6 +1,7 @@
 ---
 title: Node install and node_modules cache
 description: Restore node_modules from a cache keyed on the lock file, and what pnpm, bun, compile cache and quiet npm settings gave.
+lastUpdated: 2026-12-06
 ---
 
 ## Restore node_modules

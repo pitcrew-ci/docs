@@ -1,6 +1,7 @@
 ---
 title: Safety
 description: Rules for safe use of PitCrew.
+lastUpdated: 2027-01-02
 ---
 
 PitCrew trades durability for speed on a CI runner. Read these rules first.

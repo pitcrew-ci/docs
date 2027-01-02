@@ -1,6 +1,7 @@
 ---
 title: Native arm runners and BuildKit cache mounts
 description: Build each image platform on its own runner, and keep cache mounts between jobs.
+lastUpdated: 2026-12-06
 ---
 
 ## Native arm runners instead of QEMU

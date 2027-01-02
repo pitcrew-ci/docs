@@ -1,6 +1,7 @@
 ---
 title: pit garage
 description: CI-safe settings for data stores.
+lastUpdated: 2027-01-02
 ---
 
 `pit garage` gives CI-safe settings for data stores.

@@ -1,6 +1,7 @@
 ---
 title: pit laps
 description: Find steps that got slower than the history of runs.
+lastUpdated: 2026-12-03
 ---
 
 `pit laps` reads the step spans of many runs. It calculates p50 and p95 for each step. It marks the steps of the recent run that are slower than the baseline. It writes a Markdown table for the job summary.

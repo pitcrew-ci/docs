@@ -1,6 +1,7 @@
 ---
 title: Install
 description: How to install the pit CLI.
+lastUpdated: 2027-01-02
 ---
 
 `pit` is one static binary.

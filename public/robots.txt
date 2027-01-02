@@ -1,0 +1,5 @@
+# PitCrew docs. All crawlers can read all pages, also for AI search and AI training.
+User-agent: *
+Allow: /
+
+Sitemap: https://pitcrew-ci.dev/sitemap-index.xml

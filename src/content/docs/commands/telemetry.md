@@ -1,6 +1,7 @@
 ---
 title: pit telemetry
 description: Read facts about the runner and check them.
+lastUpdated: 2027-01-02
 ---
 
 ```

@@ -1,6 +1,7 @@
 ---
 title: pit stewards
 description: Check workflow files for risky and slow patterns.
+lastUpdated: 2026-12-06
 ---
 
 `pit stewards lint` reads the files in `.github/workflows` and reports risky and slow patterns. The command is static. It never runs a workflow, never calls an API, and never reads a secret. It makes no network call.

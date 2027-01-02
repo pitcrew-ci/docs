@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import sitemap from "@astrojs/sitemap";
 import starlightLinksValidator from "starlight-links-validator";
+import { pageDates } from "./scripts/page-dates.mjs";
+
+const dates = pageDates("src/content/docs");
+// This page has no measured data yet. src/routeData.ts sets noindex on it.
+const noData = "https://pitcrew-ci.dev/benchmarks/side-by-side/";
 
 // The code theme of the brand. One dark theme serves the light and the dark
 // page theme. The ground comes from --pc-code-bg in src/styles/brand.css.
@@ -38,10 +44,18 @@ const codeTheme = {
 export default defineConfig({
   site: "https://pitcrew-ci.dev",
   integrations: [
+    sitemap({
+      filter: (page) => page !== noData,
+      serialize(item) {
+        const date = dates.get(new URL(item.url).pathname);
+        if (date) item.lastmod = date;
+        return item;
+      },
+    }),
     starlight({
       title: "PitCrew",
       description:
-        "PitCrew makes CI jobs faster and measures the result. pit v0.4.6 works in any CI system and in a shell.",
+        "PitCrew makes CI jobs faster and measures the result. It works in any CI system and in a shell.",
       favicon: "/favicon.svg",
       logo: {
         light: "./src/assets/logo-small.svg",
@@ -49,10 +63,19 @@ export default defineConfig({
         replacesTitle: true,
       },
       customCss: ["./src/styles/brand.css"],
+      routeMiddleware: "./src/routeData.ts",
       head: [
         { tag: "meta", attrs: { property: "og:image", content: "https://pitcrew-ci.dev/og.png" } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        {
+          tag: "meta",
+          attrs: { property: "og:image:alt", content: "PitCrew: faster CI jobs in any CI system or shell" },
+        },
+        { tag: "meta", attrs: { name: "author", content: "Yurii Serhiichuk" } },
+        { tag: "meta", attrs: { name: "twitter:creator", content: "@xSAVIKx" } },
+        { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "48x48" } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
       ],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/pitcrew-ci" }],
       expressiveCode: {
@@ -128,7 +151,6 @@ export default defineConfig({
             { label: "Overview", slug: "benchmarks" },
             { label: "Campaign 2026-12-pit-0.4.4-u26", slug: "benchmarks/campaign" },
             { label: "Method", slug: "benchmarks/method" },
-            { label: "Side by side", slug: "benchmarks/side-by-side" },
             { label: "Services", slug: "benchmarks/services" },
             { label: "Docker", slug: "benchmarks/docker" },
             { label: "Toolchains", slug: "benchmarks/toolchains" },

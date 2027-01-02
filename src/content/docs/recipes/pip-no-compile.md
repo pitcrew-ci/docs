@@ -1,6 +1,7 @@
 ---
 title: pip install without bytecode compile
 description: Set PIP_COMPILE=0 to make the install step faster.
+lastUpdated: 2026-12-04
 ---
 
 ## What to add

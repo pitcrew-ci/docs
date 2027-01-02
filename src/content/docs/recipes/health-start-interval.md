@@ -1,6 +1,7 @@
 ---
 title: Health start interval for services
 description: Check the health of a service container more often at the start.
+lastUpdated: 2026-12-04
 ---
 
 ## What to add
