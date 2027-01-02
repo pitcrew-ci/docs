@@ -1,6 +1,7 @@
 ---
 title: Python coverage with sys.monitoring
 description: Set COVERAGE_CORE=sysmon to cut the time of line coverage.
+lastUpdated: 2026-12-04
 ---
 
 ## What to add

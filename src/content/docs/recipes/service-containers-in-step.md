@@ -1,6 +1,7 @@
 ---
 title: Start service containers in a step
 description: Start a database with docker run in a step, with the pit garage preset, instead of a services entry.
+lastUpdated: 2027-01-01
 ---
 
 ## PostgreSQL: use the start input

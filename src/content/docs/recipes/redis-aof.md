@@ -1,6 +1,7 @@
 ---
 title: Redis or Valkey with AOF
 description: Turn AOF off for a Redis or Valkey service container that syncs each write to the disk.
+lastUpdated: 2026-12-22
 ---
 
 This recipe applies only when your service starts with `--appendonly yes --appendfsync always`. The default Redis and Valkey images have AOF off. With these images, the pit settings gave no clear difference.

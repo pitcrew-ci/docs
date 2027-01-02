@@ -1,6 +1,7 @@
 ---
 title: pit summary and export
 description: Show and send the results.
+lastUpdated: 2027-01-02
 ---
 
 ## pit summary

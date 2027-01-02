@@ -1,6 +1,7 @@
 ---
 title: pit undercut
 description: Remove safe disk waits from a CI runner.
+lastUpdated: 2027-01-02
 ---
 
 `pit undercut` changes the runner so that the job waits less for the disk.

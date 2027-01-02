@@ -1,6 +1,7 @@
 ---
 title: Other CI systems
 description: How to use pit in a CI system that is not GitHub Actions, and in a shell.
+lastUpdated: 2027-01-02
 ---
 
 `pit` is one static binary. It works in any CI system and in a shell. The GitHub Action is one integration. This page shows how to use `pit` without the action.

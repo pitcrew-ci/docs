@@ -1,6 +1,7 @@
 ---
 title: Type check with TypeScript 7
 description: Run tsc --noEmit with TypeScript 7 in place of TypeScript 6.
+lastUpdated: 2026-12-19
 ---
 
 ## What to add

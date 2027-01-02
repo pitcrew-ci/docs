@@ -1,6 +1,7 @@
 ---
 title: One template database for pytest workers
 description: Migrate one PostgreSQL template database and give each pytest worker a clone.
+lastUpdated: 2026-12-19
 ---
 
 ## What to add

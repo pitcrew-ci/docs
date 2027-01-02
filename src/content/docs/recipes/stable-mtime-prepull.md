@@ -1,6 +1,7 @@
 ---
 title: Stable file times and image prepull
 description: Use pit undercut stable-mtime for the Go test cache and pit garage prepull for container images.
+lastUpdated: 2026-12-06
 ---
 
 Both commands came with pit 0.4.0. Both are opt-in.

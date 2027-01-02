@@ -1,6 +1,7 @@
 ---
 title: Recipes
 description: Measured changes for a CI workflow. Each recipe has a bench run id.
+lastUpdated: 2027-01-01
 ---
 
 A recipe is one change to a workflow. Each page shows the YAML, the gain, the measured number and the limits.

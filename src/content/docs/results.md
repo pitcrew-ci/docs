@@ -1,6 +1,7 @@
 ---
 title: Results
 description: The results file, the OTLP format and the environment variables.
+lastUpdated: 2027-01-02
 ---
 
 ## Results folder

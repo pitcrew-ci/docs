@@ -1,6 +1,7 @@
 ---
 title: pit sectors
 description: Run one step and record where its time goes.
+lastUpdated: 2026-12-03
 ---
 
 `pit sectors` runs one command. While the command runs, it samples CPU, pressure, disk and memory counters. It writes a step span, phase spans and metrics to the results file.

@@ -1,6 +1,7 @@
 ---
 title: Seccomp no-sync filter
 description: Make sync calls return 0 for containers that a step starts and for host commands.
+lastUpdated: 2026-12-06
 ---
 
 :::caution

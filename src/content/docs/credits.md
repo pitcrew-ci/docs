@@ -1,6 +1,7 @@
 ---
 title: Credits
 description: The work that PitCrew builds on.
+lastUpdated: 2026-12-03
 ---
 
 PitCrew builds on the work of others.

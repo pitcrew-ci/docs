@@ -1,6 +1,7 @@
 ---
 title: GitHub Action
 description: Use pitcrew-ci/action in a workflow.
+lastUpdated: 2027-01-02
 ---
 
 The action is `pitcrew-ci/action`. Use it as `uses: pitcrew-ci/action@v0`.

@@ -14,16 +14,19 @@ if [ ! -f "$src" ]; then
   exit 1
 fi
 dst="$(cd "$(dirname "$0")/.." && pwd)/src/content/docs/reference/attributes.md"
+# The date of the page is the date of the last change of the source file.
+date=$(git -C "$1" log -1 --format=%cs -- docs/attributes.md)
 mkdir -p "$(dirname "$dst")"
 {
-  cat <<'FM'
+  cat <<FM
 ---
 title: Attribute reference
 description: The pitcrew.* attributes, metrics and events.
+lastUpdated: $date
 ---
 
 :::note
-This page is generated from the `pit` repo (`docs/attributes.md`). Do not edit it by hand. Run `scripts/sync-attributes.sh PIT_REPO`.
+This page is generated from the \`pit\` repo (\`docs/attributes.md\`). Do not edit it by hand. Run \`scripts/sync-attributes.sh PIT_REPO\`.
 :::
 
 FM
