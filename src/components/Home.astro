@@ -4,6 +4,7 @@
 // Each fact here comes from the pit README or from a docs page. Check them when one changes.
 import BenchPanel from "./home/BenchPanel.astro";
 import Icon from "./home/Icon.astro";
+import { AUTHOR } from "../data/site";
 
 const install = [
   { how: "Homebrew (macOS and Linux)", code: "brew install --cask pitcrew-ci/tap/pit" },
@@ -127,7 +128,8 @@ const install = [
 
   <footer class="ft">
     <p class="about">
-      PitCrew is open source. The licence is Apache-2.0.
+      PitCrew is free and open source. The licence is Apache-2.0.
+      <a href={AUTHOR.url} rel="author">{AUTHOR.name}</a> makes it.
     </p>
     <nav aria-label="Product">
       <h2>Product</h2>
@@ -151,6 +153,7 @@ const install = [
         <li><a href="https://github.com/pitcrew-ci">GitHub</a></li>
         <li><a href="https://github.com/pitcrew-ci/pit/releases">Releases</a></li>
         <li><a href="/credits/">Credits</a></li>
+        <li><a href="/about/">About</a></li>
       </ul>
     </nav>
   </footer>

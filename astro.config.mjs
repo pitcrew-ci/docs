@@ -64,6 +64,7 @@ export default defineConfig({
       },
       customCss: ["./src/styles/brand.css"],
       routeMiddleware: "./src/routeData.ts",
+      components: { Footer: "./src/components/Footer.astro" },
       head: [
         { tag: "meta", attrs: { property: "og:image", content: "https://pitcrew-ci.dev/og.png" } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
@@ -163,6 +164,7 @@ export default defineConfig({
         },
         { label: "Attribute reference", slug: "reference/attributes" },
         { label: "Credits", slug: "credits" },
+        { label: "About", slug: "about" },
       ],
     }),
   ],

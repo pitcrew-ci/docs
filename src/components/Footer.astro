@@ -1,0 +1,27 @@
+---
+// SPDX-License-Identifier: Apache-2.0
+// The footer of Starlight plus the author line. The home page has its own footer.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { AUTHOR } from "../data/site";
+const splash = Astro.locals.starlightRoute.entry.data.template === "splash";
+---
+
+<Default />
+{
+  !splash && (
+    <p class="by">
+      Made by <a href={AUTHOR.url} rel="author">{AUTHOR.name}</a> · <a href="/about/">About</a> · Apache-2.0
+    </p>
+  )
+}
+
+<style>
+  .by {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .by a {
+    color: inherit;
+  }
+</style>
