@@ -1,6 +1,6 @@
 ---
-title: Safety
-description: Rules for safe use of PitCrew.
+title: "Safety: when you can skip fsync in CI"
+description: Skip fsync only on throwaway CI runners, never on a production host. Keep a durable nightly run. Do not use aggressive tuning for fork pull requests.
 lastUpdated: 2027-01-02
 ---
 

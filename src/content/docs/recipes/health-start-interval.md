@@ -1,8 +1,10 @@
 ---
-title: Health start interval for services
-description: Check the health of a service container more often at the start.
-lastUpdated: 2026-12-04
+title: Faster service containers with --health-start-interval
+description: "Check a service container each 500 ms at the start. Measured: MongoDB 6 s to 2 s, MySQL on x64 13.6 s to 5.7 s, PostgreSQL and Redis no gain."
+lastUpdated: 2027-01-02
 ---
+
+Docker checks a new service container only at each health interval. Add `--health-start-period 60s` and `--health-start-interval 500ms` to the `options` of a slow service. The step "Initialize containers" went from about 6 s to 2 s for MongoDB. For MySQL on x64, it went from 13.6 s to 5.7 s (medians of 5 jobs, run 47308322077). PostgreSQL, Redis and Valkey showed no gain.
 
 ## What to add
 

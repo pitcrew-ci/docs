@@ -1,6 +1,6 @@
 ---
-title: pit undercut
-description: Remove safe disk waits from a CI runner.
+title: "pit undercut: skip fsync and use tmpfs on a CI runner"
+description: pit undercut makes a CI job wait less for the disk. It skips sync calls with a preload library, mounts tmpfs folders and stops background services.
 lastUpdated: 2027-01-02
 ---
 

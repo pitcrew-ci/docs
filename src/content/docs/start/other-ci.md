@@ -1,6 +1,6 @@
 ---
-title: Other CI systems
-description: How to use pit in a CI system that is not GitHub Actions, and in a shell.
+title: Use pit in any CI system or in a shell
+description: "Use pit without GitHub Actions: install the binary, set the variables with eval, mark the runner as ephemeral, revert the changes and read the results."
 lastUpdated: 2027-01-02
 ---
 

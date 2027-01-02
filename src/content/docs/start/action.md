@@ -1,6 +1,6 @@
 ---
-title: GitHub Action
-description: Use pitcrew-ci/action in a workflow.
+title: "PitCrew GitHub Action: inputs, outputs and examples"
+description: "All inputs and outputs of pitcrew-ci/action with YAML: install pit, start PostgreSQL in the background, skip fsync, pull images early, write a job summary."
 lastUpdated: 2027-01-02
 ---
 

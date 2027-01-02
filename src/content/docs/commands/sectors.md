@@ -1,7 +1,7 @@
 ---
-title: pit sectors
-description: Run one step and record where its time goes.
-lastUpdated: 2026-12-03
+title: "pit sectors: see where the time of a CI step goes"
+description: pit sectors runs one command and samples CPU, pressure, disk and memory counters. The input, the output and the exit code of the command do not change.
+lastUpdated: 2027-01-02
 ---
 
 `pit sectors` runs one command. While the command runs, it samples CPU, pressure, disk and memory counters. It writes a step span, phase spans and metrics to the results file.

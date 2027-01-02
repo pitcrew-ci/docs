@@ -1,7 +1,7 @@
 ---
-title: pit garage pg-template
-description: A migrated PostgreSQL template database and a fast clone for each test file.
-lastUpdated: 2026-12-19
+title: "pit garage pg-template: clone a migrated PostgreSQL database"
+description: Make one migrated PostgreSQL template database and give each test file or test worker a clone. With helpers for Jest, pytest and Go.
+lastUpdated: 2027-01-02
 ---
 
 `pit garage pg-template` makes one migrated PostgreSQL template database. It gives each test file or test worker a clone of it.

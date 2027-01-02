@@ -1,8 +1,10 @@
 ---
-title: Python coverage with sys.monitoring
-description: Set COVERAGE_CORE=sysmon to cut the time of line coverage.
-lastUpdated: 2026-12-04
+title: Faster Python coverage in CI with COVERAGE_CORE=sysmon
+description: "Set COVERAGE_CORE=sysmon for line coverage on Python 3.12 or later. Measured with the tests of black on Python 3.12: 62.5 % less time for the test step."
+lastUpdated: 2027-01-02
 ---
+
+Set `COVERAGE_CORE=sysmon` when you measure line coverage on Python 3.12 or later. With the tests of black on `ubuntu-24.04`, the test step took 62.5 % less time on Python 3.12. On Python 3.13, it took 60.2 % less (run 47411288599). The line totals did not change. Do not use it with `branch = True` on Python 3.13: all 45 runs failed.
 
 ## What to add
 

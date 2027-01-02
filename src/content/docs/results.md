@@ -1,6 +1,6 @@
 ---
-title: Results
-description: The results file, the OTLP format and the environment variables.
+title: Results file, OTLP format and environment variables
+description: Where pit writes results.otlp.jsonl, what each line holds, how the nosync records look, and which environment variables pit reads.
 lastUpdated: 2027-01-02
 ---
 

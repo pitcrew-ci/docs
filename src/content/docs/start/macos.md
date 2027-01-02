@@ -1,6 +1,6 @@
 ---
-title: macOS
-description: What pit does on macOS, and what it does not do.
+title: Faster CI jobs on macOS runners with pit
+description: "What pit does on macos-15, macos-26 and macos-15-intel runners: skip sync calls for one program, RAM disks, database settings. With p50 times and limits."
 lastUpdated: 2027-01-02
 ---
 

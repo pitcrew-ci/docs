@@ -1,10 +1,10 @@
 ---
-title: Install
-description: How to install the pit CLI.
+title: Install the pit CLI
+description: Install pit on Linux or macOS with Homebrew, Go, a release archive or a container image. pit is free and open source. SHA-256 sums are in each release.
 lastUpdated: 2027-01-02
 ---
 
-`pit` is one static binary.
+`pit` is one static binary. It is free and open source. The licence is Apache-2.0.
 
 ## Release archives
 

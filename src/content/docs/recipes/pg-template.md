@@ -1,8 +1,10 @@
 ---
-title: One template database for pytest workers
-description: Migrate one PostgreSQL template database and give each pytest worker a clone.
-lastUpdated: 2026-12-19
+title: One PostgreSQL template database for all pytest-xdist workers
+description: "Migrate one time, then clone the database for each pytest worker. Measured with saleor in 10 rounds: 29.4 % less time for the test step."
+lastUpdated: 2027-01-02
 ---
+
+Without a template, each pytest-xdist worker migrates its own test database. Run the migration one time with `pit garage pg-template`, and give each worker a clone. With a part of the saleor test suite on `ubuntu-26.04`, the test step took 29.4 % less time (10 rounds, 95 % interval -119.1 s to -37.5 s). The bench measured one project.
 
 ## What to add
 

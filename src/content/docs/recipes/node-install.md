@@ -1,8 +1,10 @@
 ---
-title: Node install and node_modules cache
-description: Restore node_modules from a cache keyed on the lock file, and what pnpm, bun, compile cache and quiet npm settings gave.
-lastUpdated: 2026-12-06
+title: "Cache node_modules or run npm ci: measured on GitHub Actions"
+description: "Restore node_modules from a cache keyed on the lock file. Measured with 3 projects: install plus first command took 37 % to 61 % less time than with npm ci."
+lastUpdated: 2027-01-02
 ---
+
+Restore `node_modules` from a cache, and run `npm ci` only when the lock file changed. The bench measured the restore, the install and the first project command on GitHub-hosted runners. They took 37 % to 61 % less time than with `npm ci` and a restored npm cache. The run used 3 projects on x64 and arm (n = 16, run 47441940519). A new Node version needs a new cache key.
 
 ## Restore node_modules
 

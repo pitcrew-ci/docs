@@ -1,6 +1,6 @@
 ---
-title: Campaign 2026-12-pit-0.4.4-u26
-description: What the numbers of the bench pages are based on, and what is not measured.
+title: "Benchmark campaigns: runs, versions and runner labels"
+description: "Which campaigns the numbers come from: pit version, runner label, run ids and sample counts. Also what is not measured."
 lastUpdated: 2027-01-02
 ---
 
