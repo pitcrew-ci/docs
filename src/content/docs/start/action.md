@@ -18,6 +18,11 @@ With no inputs, the action only installs `pit`. The CI of the action installs an
 | `nosync` | `skip` | The nosync mode: `skip`, `count` or `off`. |
 | `tmpfs` | none | Lines of `DIR:SIZE`, one for each folder. The action passes each line as `--tmpfs`. |
 | `hygiene` | `false` | Pass `--hygiene` to `pit undercut`. |
+| `stable-mtime` | empty | Set stable file times in the workspace for the Go test cache: `blob`, `fixed`, or empty to skip. Put the action after `actions/checkout`. Needs pit 0.4.0 or later. See [Stable times and prepull](/recipes/stable-mtime-prepull/). |
+| `prepull` | none | Lines of container images. The action pulls them in the background. Needs pit 0.4.0 or later. |
+| `start` | empty | A PostgreSQL image to start in the background, for example `postgres:19`. Run `pit garage start --wait` before the tests. Needs pit 0.4.6 or later. See [Service containers in a step](/recipes/service-containers-in-step/). |
+| `seccomp` | `off` | `off` or `file`. With `file`, the action passes `--seccomp file` to `pit undercut`, and later steps get `PIT_SECCOMP` and `PIT_SECCOMP_PROFILE`. Needs an `undercut` profile, `nosync: skip` and pit 0.4.1 or later. Use it only on throwaway CI machines. See [Seccomp no-sync](/recipes/seccomp-no-sync/). |
+| `npm-env` | `off` | `off` or `quiet`. With `quiet`, later steps get `NPM_CONFIG_AUDIT`, `NPM_CONFIG_FUND`, `NPM_CONFIG_UPDATE_NOTIFIER` and `NPM_CONFIG_PROGRESS` set to `false`. A variable that the job sets already keeps its value. Needs an `undercut` profile and pit 0.4.2 or later. |
 | `telemetry` | `false` | Run `pit telemetry` after `pit undercut`. |
 | `summary` | `true` | Run `pit summary` in the post step. It writes the job summary. |
 | `upload-results` | `false` | Upload the results file as an artifact. The default name is `pitcrew-results-<job>-<attempt>-<6 random hex>`. |
@@ -29,6 +34,7 @@ With no inputs, the action only installs `pit`. The CI of the action installs an
 
 - `pit-path`: the full path of the installed `pit` binary.
 - `results-file`: the path of the `results.otlp.jsonl` file.
+- `seccomp-profile`: the path of the seccomp profile file for `docker run --security-opt seccomp=PATH`. It is empty when `seccomp` is `off` or when `pit` did not write the profile.
 - `results-artifact`: the name of the uploaded results artifact. The post step sets it. Later steps of the same job cannot read it. The post step writes the name to the job log. Set `results-name` when you need a stable name.
 
 ## Failure rules

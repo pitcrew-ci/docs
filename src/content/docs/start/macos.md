@@ -3,7 +3,7 @@ title: macOS
 description: What pit does on macOS, and what it does not do.
 ---
 
-macOS support arrives in pit v0.3.0. This page describes pit v0.3.0 and later.
+pit v0.3.0 and later support macOS.
 
 ## Measured gain
 

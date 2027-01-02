@@ -180,11 +180,7 @@ pytest
 
 In GitHub Actions, the input `start` of the action runs the first command.
 
-## Reported speedups
-
-Third-party case studies, collected in our research notes, report that data store settings like these make disk-bound database test suites 6x to 59x faster. We have no public link for these case studies yet. PitCrew did not measure this. These numbers are not PitCrew results.
-
-## Later, not in v0.1
+## Not supported
 
 - Linker setup (mold, lld)
 - sccache

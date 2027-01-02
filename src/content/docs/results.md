@@ -90,7 +90,3 @@ The library writes one `.rec` file for each process.
 | `NOSYNC_DIR` | The folder for nosync records. |
 | `LD_PRELOAD` | The library to load. |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_EXPORTER_OTLP_PROTOCOL` | Used by `pit export`. |
-
-## Later
-
-A hosted service is planned. It will be an OTLP endpoint. It is not available.
