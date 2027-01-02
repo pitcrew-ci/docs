@@ -1,8 +1,10 @@
 ---
-title: Start service containers in a step
-description: Start a database with docker run in a step, with the pit garage preset, instead of a services entry.
-lastUpdated: 2027-01-01
+title: Start PostgreSQL or MySQL in a step instead of services
+description: "Start the database in a step during the install. Measured with PostgreSQL 17 and MySQL 8.4 on x64 and arm: 45 % to 51 % less job time than a services entry."
+lastUpdated: 2027-01-02
 ---
+
+The runner starts a `services:` container before the first step. The job waits for the image pull and for the server. Start the database in a step with `pit garage`, and let the image pull run during the install step. On GitHub-hosted runners, the job took 45 % to 51 % less time than with a default `services:` entry. The run used PostgreSQL 17 and MySQL 8.4 on x64 and arm (n = 12, run 47446446819). A job with a short install step gains less.
 
 ## PostgreSQL: use the start input
 

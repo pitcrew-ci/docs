@@ -1,6 +1,6 @@
 ---
-title: pit telemetry
-description: Read facts about the runner and check them.
+title: "pit telemetry: read the hardware and settings of a CI runner"
+description: pit telemetry reads the CPU, memory, disks, file system and kernel settings of a CI runner. It lists settings that can make a job slower.
 lastUpdated: 2027-01-02
 ---
 

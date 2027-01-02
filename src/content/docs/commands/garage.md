@@ -1,6 +1,6 @@
 ---
-title: pit garage
-description: CI-safe settings for data stores.
+title: "pit garage: fast CI settings for PostgreSQL, MySQL and Redis"
+description: "CI-only settings for PostgreSQL, MySQL, MariaDB, Redis, Valkey, MongoDB, Elasticsearch and OpenSearch, as services: options, docker arguments or Compose."
 lastUpdated: 2027-01-02
 ---
 

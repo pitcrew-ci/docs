@@ -1,7 +1,7 @@
 ---
-title: Recipes
-description: Measured changes for a CI workflow. Each recipe has a bench run id.
-lastUpdated: 2027-01-01
+title: CI recipes with measured results
+description: Changes for a CI workflow with YAML, measured result, run id and limits. For databases, Node, Python, Go, TypeScript, Jest and Docker images.
+lastUpdated: 2027-01-02
 ---
 
 A recipe is one change to a workflow. Each page shows the YAML, the gain, the measured number and the limits.

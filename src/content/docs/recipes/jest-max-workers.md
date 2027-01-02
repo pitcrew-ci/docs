@@ -1,8 +1,10 @@
 ---
-title: Jest workers on a 4 vCPU runner
-description: Set --maxWorkers=4 and --workerIdleMemoryLimit=1GB for Jest.
-lastUpdated: 2026-12-19
+title: "Jest on a 4 vCPU runner: 4 workers or the default 3"
+description: "--maxWorkers=4 and --workerIdleMemoryLimit=1GB against the default of 3 workers. Measured with one superset shard in 10 rounds: 18.0 % less step time."
+lastUpdated: 2027-01-02
 ---
+
+On a runner with 4 vCPU, Jest starts 3 workers by default. Set `--maxWorkers=4` and `--workerIdleMemoryLimit=1GB`. With one shard of the superset frontend tests on `ubuntu-26.04`, the step took 18.0 % less time (10 rounds, 95 % interval -83.3 s to -20.1 s). The bench changed both options together, and it measured one project.
 
 ## What to add
 

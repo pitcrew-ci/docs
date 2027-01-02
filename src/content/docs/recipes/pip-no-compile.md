@@ -1,8 +1,10 @@
 ---
-title: pip install without bytecode compile
-description: Set PIP_COMPILE=0 to make the install step faster.
-lastUpdated: 2026-12-04
+title: Faster pip install in CI with PIP_COMPILE=0
+description: "PIP_COMPILE=0 skips the bytecode compile at install time. Measured with wagtail: the install took 30.1 % less time, install plus import plus tests 7.5 %."
+lastUpdated: 2027-01-02
 ---
+
+Set `PIP_COMPILE=0` for the install step. pip then writes no bytecode, and Python compiles each module at its first import. With wagtail on `ubuntu-24.04`, the install took 30.1 % less time. The install, the first import and the tests together took 7.5 % less (n = 25, run 47411288599). The first import is slower, so measure the complete job.
 
 ## What to add
 

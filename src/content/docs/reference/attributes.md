@@ -1,6 +1,6 @@
 ---
-title: Attribute reference
-description: The pitcrew.* attributes, metrics and events.
+title: pitcrew.* OpenTelemetry attributes, metrics and events
+description: All pitcrew.* attributes, metrics and events that pit writes, with type, stability and meaning.
 lastUpdated: 2026-12-04
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Credits
-description: The work that PitCrew builds on.
+description: The open-source projects that PitCrew builds on, such as libeatmydata, nosync, OpenTelemetry and Astro Starlight, with links to each project.
 lastUpdated: 2026-12-03
 ---
 

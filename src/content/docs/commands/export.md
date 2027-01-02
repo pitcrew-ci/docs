@@ -1,6 +1,6 @@
 ---
-title: pit summary and export
-description: Show and send the results.
+title: "pit summary and pit export: job summary and OTLP"
+description: pit summary writes the results as Markdown to the job summary. pit export sends them as OTLP logs, metrics and traces to your endpoint.
 lastUpdated: 2027-01-02
 ---
 

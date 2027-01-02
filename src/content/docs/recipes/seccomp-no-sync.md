@@ -1,8 +1,10 @@
 ---
-title: Seccomp no-sync filter
-description: Make sync calls return 0 for containers that a step starts and for host commands.
-lastUpdated: 2026-12-06
+title: Make fsync a no-op in Docker containers with seccomp
+description: A seccomp profile makes fsync and other sync calls return 0 in the containers and test commands of a CI job. With YAML, measured times and limits.
+lastUpdated: 2027-01-02
 ---
+
+A seccomp profile can make `fsync` and the other sync calls return 0 with no work. Set `seccomp: file` on the action. Then give the profile to `docker run`, or wrap the test command. A test with 2,000 `fsync` calls took 71.3 % less time on x64 and 86.0 % less on arm (n = 15, run 47412630087). The run timed a prototype of the filter. A real suite makes fewer sync calls, and its gain is not measured.
 
 :::caution
 The filter gives no durability. A sync call returns 0 and writes nothing. Use it only on throwaway CI machines. See [Safety](/safety/).

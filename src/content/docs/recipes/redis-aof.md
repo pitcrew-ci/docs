@@ -1,10 +1,12 @@
 ---
-title: Redis or Valkey with AOF
-description: Turn AOF off for a Redis or Valkey service container that syncs each write to the disk.
-lastUpdated: 2026-12-22
+title: "Redis or Valkey in CI: turn off appendfsync always"
+description: A Redis service with appendfsync always syncs its writes to the disk. With AOF off, a client that only writes took 48.99 s in place of 180.70 s.
+lastUpdated: 2027-01-02
 ---
 
 This recipe applies only when your service starts with `--appendonly yes --appendfsync always`. The default Redis and Valkey images have AOF off. With these images, the pit settings gave no clear difference.
+
+A Redis service with `appendfsync always` syncs its writes to the disk. With AOF off, a client that only writes took 48.99 s in place of 180.70 s (medians of 30 runs, campaign `2026-12-aof`). A real test suite does other work too, so its gain is smaller.
 
 ## What to add
 
